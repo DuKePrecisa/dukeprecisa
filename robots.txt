@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /cdn-cgi/
 Disallow: /json/
+Disallow: /api/
 
-Sitemap: https://calculatudobox.dukeprecisa.com.br/sitemap.xml
+Sitemap: https://invescalc.dukeprecisa.com.br/sitemap.xml
