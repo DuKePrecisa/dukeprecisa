@@ -1,0 +1,4 @@
+/consumo /calculadora-consumo 301
+/fps /calculadora-fps 301
+/15 /calculadora-porcentagem 301
+/*.html /:splat 301
