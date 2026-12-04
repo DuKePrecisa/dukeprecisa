@@ -4,4 +4,7 @@ Disallow: /cdn-cgi/
 Disallow: /json/
 Disallow: /api/
 
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://invescalc.dukeprecisa.com.br/sitemap.xml
