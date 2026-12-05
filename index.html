@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWGNH2WX"></script>
-     <script>
-     window.dataLayer = window.dataLayer || [];
-     function gtag(){dataLayer.push(arguments);}
-     gtag('js', new Date());
-     </script>
-  <link rel="canonical" href="https://dukeprecisa.com.br" />
-  <title>DuKêPrecisa — Ferramentas Online, Calculadoras e Comparador de Preços</title>
-  <meta name="description" content="Portal oficial DuKêPrecisa: acesse gratuitamente o CalculaTudoBox, o simulador financeiro InvesCalc, o comparador BuscaFarma e nossa Loja Parceira." />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWGNH2WX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>DuKêPrecisa — Ferramentas Online, Calculadoras e Comparadores de Preços</title>
+  <meta name="description" content="Portal oficial DuKêPrecisa: acesse gratuitamente o CalculaTudoBox, o simulador financeiro InvesCalc, o comparador BuscaFarma, o BuscaPassagem e nossa Loja Parceira." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -118,16 +117,16 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
-      font-size: 0.9rem;
+      gap: 14px;
+      font-size: 0.88rem;
       color: #cbd5e1;
-      margin-right: 6px;
+      margin-right: 4px;
     }
     .nav-links a:hover { color: #fff; }
     .nav-store-btn {
       background: #7c3aed;
       color: #fff !important;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 8px;
       font-weight: 600;
       transition: background 0.15s ease;
@@ -196,7 +195,7 @@
     }
     .hero p {
       color: #cbd5e1;
-      max-width: 650px;
+      max-width: 670px;
       margin: 0 auto;
       font-size: 1.05rem;
     }
@@ -239,7 +238,7 @@
     }
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 22px;
       margin-bottom: 44px;
     }
@@ -277,11 +276,13 @@
     .icon-calc { background: #eff6ff; color: #1d4ed8; }
     .icon-invest { background: #fef3c7; color: #b45309; }
     .icon-farma { background: #ecfdf5; color: #047857; }
+    .icon-bus { background: #e0f2fe; color: #0369a1; }
     .icon-store { background: #f3e8ff; color: #6d28d9; }
 
     [data-theme="dark"] .icon-calc { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
     [data-theme="dark"] .icon-invest { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
     [data-theme="dark"] .icon-farma { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    [data-theme="dark"] .icon-bus { background: rgba(14, 165, 233, 0.18); color: #38bdf8; }
     [data-theme="dark"] .icon-store { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
 
     .pill {
@@ -335,6 +336,8 @@
     .btn:hover { background: var(--primary-dark); }
     .btn-emerald { background: #059669; }
     .btn-emerald:hover { background: #047857; }
+    .btn-cyan { background: #0284c7; }
+    .btn-cyan:hover { background: #0369a1; }
     .btn-amber { background: #d97706; }
     .btn-amber:hover { background: #b45309; }
     .btn-purple { background: #7c3aed; }
@@ -482,7 +485,7 @@
       white-space: nowrap;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 980px) {
       .nav-links { display: none; }
       .hero { padding: 40px 0 48px; }
     }
@@ -533,6 +536,7 @@
           <a href="https://calculatudobox.dukeprecisa.com.br">CalculaTudoBox</a>
           <a href="https://invescalc.dukeprecisa.com.br">InvesCalc</a>
           <a href="https://buscafarma.dukeprecisa.com.br">BuscaFarma</a>
+          <a href="https://buscapassagem.dukeprecisa.com.br">BuscaPassagem</a>
           <a href="https://sites.google.com/view/dukeprecisa" target="_blank" rel="noopener" class="nav-store-btn">🛍️ Loja Parceira</a>
         </nav>
         <button type="button" class="btn-pwa" onclick="triggerPwaInstall()">📲 Instalar App</button>
@@ -548,7 +552,7 @@
     <div class="container">
       <span class="hero-tag">Utilitários Online Gratuitos • Sem Cadastro</span>
       <h1>Calculadoras, Simuladores e Comparadores para o seu Dia a Dia</h1>
-      <p>Acesse ferramentas rápidas e gratuitas do <strong>DuKêPrecisa</strong> para fazer contas do cotidiano, simular investimentos, economizar na compra de medicamentos e conferir ofertas na nossa loja parceira.</p>
+      <p>Acesse ferramentas rápidas e gratuitas do <strong>DuKêPrecisa</strong> para fazer contas do cotidiano, simular investimentos, economizar na compra de medicamentos, comparar passagens de ônibus e conferir ofertas na nossa loja parceira.</p>
     </div>
   </section>
 
@@ -571,7 +575,7 @@
             <span class="pill">Utilitários & Cálculos</span>
           </div>
           <h2>CalculaTudoBox</h2>
-          <p>Coleção completa de calculadoras práticas para matemática, porcentagens, medidas, datas, finanças básicas e conversões rápidas.</p>
+          <p>Coleção completa de calculadoras práticas para matemática, porcentagens, medidas, datas, finanças básicas, conversões rápidas e jogos offline.</p>
           <ul class="card-features">
             <li>Interface leve e resposta instantânea</li>
             <li>Funciona no celular e no computador</li>
@@ -618,6 +622,23 @@
       <article class="card">
         <div>
           <div class="card-header">
+            <div class="card-icon icon-bus">🚌</div>
+            <span class="pill">Viagens & Rodoviário</span>
+          </div>
+          <h2>BuscaPassagem</h2>
+          <p>Comparador de passagens de ônibus intermunicipais e interestaduais para consultar horários, classes de poltrona e preços sem taxas extras.</p>
+          <ul class="card-features">
+            <li>Todos os municípios do Brasil no buscador</li>
+            <li>Filtro por Convencional, Executivo e Leito</li>
+            <li>Direcionamento direto aos sites parceiros</li>
+          </ul>
+        </div>
+        <a href="https://buscapassagem.dukeprecisa.com.br" class="btn btn-cyan">Acessar BuscaPassagem →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-header">
             <div class="card-icon icon-store">🛍️</div>
             <span class="pill">Vitrine Oficial</span>
           </div>
@@ -642,7 +663,7 @@
 
     <section id="sobre" class="editorial">
       <h3>Sobre o Portal DuKêPrecisa</h3>
-      <p>O <strong>DuKêPrecisa</strong> reúne aplicativos web utilitários criados com foco em velocidade, simplicidade e acesso direto pelo navegador, sem exigir instalação pesada ou criação de contas, além de uma vitrine com recomendações de produtos e cursos.</p>
+      <p>O <strong>DuKêPrecisa</strong> reúne aplicativos web utilitários criados com foco em velocidade, simplicidade e acesso direto pelo navegador, sem exigir instalação pesada ou criação de contas, além de comparadores de preços e uma vitrine com recomendações de produtos e cursos.</p>
       <div class="editorial-grid">
         <div class="editorial-item">
           <h4>Acesso Multiplataforma</h4>
@@ -650,7 +671,7 @@
         </div>
         <div class="editorial-item">
           <h4>Transparência nos Dados</h4>
-          <p>Os simuladores financeiros e o comparador de preços possuem caráter informativo para auxiliar na tomada de decisão.</p>
+          <p>Os simuladores financeiros e os comparadores de medicamentos e passagens possuem caráter informativo para auxiliar na tomada de decisão.</p>
         </div>
         <div class="editorial-item">
           <h4>Privacidade em Primeiro Lugar</h4>
@@ -665,9 +686,10 @@
       <div class="footer-top">
         <div>
           <strong style="color:#fff; font-size:1.05rem;">DuKêPrecisa</strong>
-          <p style="margin-top:4px; max-width:440px;">Hub de calculadoras online, simulações financeiras, comparação de preços em farmácias e loja parceira.</p>
+          <p style="margin-top:4px; max-width:440px;">Hub de calculadoras online, simulações financeiras, comparação de preços em farmácias, passagens rodoviárias e loja parceira.</p>
         </div>
         <div class="footer-links">
+          <a href="https://buscapassagem.dukeprecisa.com.br">BuscaPassagem</a>
           <a href="https://sites.google.com/view/dukeprecisa" target="_blank" rel="noopener">Loja Parceira</a>
           <button type="button" onclick="openModal('privacidade')">Política de Privacidade</button>
           <button type="button" onclick="openModal('termos')">Termos de Uso</button>
@@ -716,7 +738,6 @@
 
     syncThemeButton();
 
-    // Desenha o ícone detalhado (igual ao emblema do cabeçalho) no Canvas para o PWA
     function generateDpIcon(size) {
       const c = document.createElement('canvas');
       c.width = size;
@@ -724,14 +745,12 @@
       const ctx = c.getContext('2d');
       const s = size / 64;
 
-      // Fundo grafite degradê
       const bgGrad = ctx.createLinearGradient(0, 0, size, size);
       bgGrad.addColorStop(0, '#232c33');
       bgGrad.addColorStop(1, '#12181d');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, size, size);
 
-      // Engrenagem verde dentada
       ctx.save();
       ctx.translate(42 * s, 17 * s);
       ctx.fillStyle = '#68a357';
@@ -748,7 +767,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Alça e sacola azul
       ctx.strokeStyle = '#4ea3e3';
       ctx.lineWidth = 2.6 * s;
       ctx.beginPath();
@@ -763,7 +781,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Trilhas de circuito douradas e terminais
       ctx.strokeStyle = '#eab308';
       ctx.lineWidth = 2.4 * s;
       ctx.lineCap = 'round';
@@ -779,7 +796,6 @@
       ctx.fillStyle = '#eab308';
       ctx.beginPath(); ctx.arc(55 * s, 51.5 * s, 2.6 * s, 0, Math.PI * 2); ctx.fill();
 
-      // Monograma DK metálico com contorno escuro
       const metalGrad = ctx.createLinearGradient(0, 22 * s, 0, 48 * s);
       metalGrad.addColorStop(0, '#ffffff');
       metalGrad.addColorStop(0.45, '#cbd5e1');
@@ -839,14 +855,14 @@
       privacidade: {
         title: 'Política de Privacidade — DuKêPrecisa',
         html: `
-          <p><strong>Última atualização:</strong> Novembro de 2026</p>
+          <p><strong>Última atualização:</strong> Dezembro de 2026</p>
           <h4>1. Coleta e Uso de Informações</h4>
-          <p>O portal <strong>DuKêPrecisa</strong> (dukeprecisa.com.br) e seus subdomínios (CalculaTudoBox, InvesCalc e BuscaFarma) respeitam a privacidade dos visitantes em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018). Não exigimos cadastro nem coletamos dados pessoais sensíveis para o uso das calculadoras.</p>
+          <p>O portal <strong>DuKêPrecisa</strong> (dukeprecisa.com.br) e seus subdomínios (CalculaTudoBox, InvesCalc, BuscaFarma e BuscaPassagem) respeitam a privacidade dos visitantes em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018). Não exigimos cadastro nem coletamos dados pessoais sensíveis para o uso das calculadoras e comparadores.</p>
           <h4>2. Cookies e Publicidade (Google AdSense)</h4>
           <p>Utilizamos fornecedores de publicidade terceirizados, incluindo o Google, que empregam cookies (como o cookie DART) para exibir anúncios com base nas visitas anteriores do usuário a este e a outros sites na internet.</p>
           <p>Você pode desativar a publicidade personalizada acessando as <a href="https://adssettings.google.com" target="_blank" rel="noopener" style="color:#3b82f6;text-decoration:underline;">Configurações de Anúncios do Google</a>.</p>
           <h4>3. Links Externos e Afiliados</h4>
-          <p>Ao clicar em ofertas na Loja Parceira DuKêPrecisa ou no comparador BuscaFarma, você será redirecionado ao site oficial do lojista ou plataforma parceira, que possui sua própria política de privacidade.</p>
+          <p>Ao clicar em ofertas na Loja Parceira DuKêPrecisa, no BuscaFarma ou no BuscaPassagem, você será redirecionado ao site oficial do lojista ou plataforma parceira, que possui sua própria política de privacidade.</p>
         `
       },
       termos: {
@@ -856,8 +872,8 @@
           <p>As ferramentas disponibilizadas no domínio <strong>dukeprecisa.com.br</strong> têm finalidade estritamente educativa e informativa.</p>
           <h4>2. Simulações Financeiras (InvesCalc)</h4>
           <p>Os resultados apresentados nas calculadoras financeiras são estimativas matemáticas baseadas nos parâmetros inseridos pelo usuário e não constituem recomendação de investimento.</p>
-          <h4>3. Preços de Medicamentos (BuscaFarma)</h4>
-          <p>Os valores exibidos no BuscaFarma são referências obtidas de tabelas públicas (CMED/ANVISA) e ofertas de farmácias parceiras, podendo sofrer alteração sem aviso prévio no site do lojista. Nunca utilize medicamentos sem orientação médica ou farmacêutica.</p>
+          <h4>3. Preços de Medicamentos e Passagens (BuscaFarma e BuscaPassagem)</h4>
+          <p>Os valores e horários exibidos nos comparadores são referências obtidas de fontes públicas e parceiros credenciados, podendo sofrer alteração sem aviso prévio no site do lojista ou plataforma rodoviária. Nunca utilize medicamentos sem orientação médica ou farmacêutica.</p>
         `
       },
       contato: {
