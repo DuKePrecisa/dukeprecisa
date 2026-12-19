@@ -861,6 +861,25 @@
       localStorage.setItem('dp_lgpd_ok', '1');
       document.getElementById('cookieBar').classList.remove('show');
     }
-  </script>
+    async function compartilharPagina() {
+      const titulo = document.title || "DuKêPrecisa";
+      const texto = "Olha esse portal gratuito com calculadoras, comparador de remédios, passagens e simulador financeiro:";
+      const url = window.location.href;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: titulo, text: texto, url: url });
+        } catch (err) {}
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(`${texto} ${url}`);
+        alert("Link copiado! Agora é só colar no WhatsApp ou onde quiser.");
+      } catch (e) {
+        prompt("Copie o link abaixo para compartilhar:", url);
+      }
+    }
+</script>
 </body>
 </html>
