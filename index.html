@@ -452,6 +452,55 @@
       .nav-links { display: none; }
       .hero { padding: 40px 0 48px; }
     }
+    .search-portal-wrap {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      position: relative;
+    }
+    .search-portal-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-portal-icon {
+      position: absolute;
+      left: 16px;
+      width: 22px;
+      height: 22px;
+      color: var(--primary);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #buscaPortal {
+      width: 100%;
+      padding: 15px 18px 15px 48px;
+      border-radius: 14px;
+      border: 2px solid var(--primary);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.14);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    #buscaPortal::placeholder {
+      color: var(--muted);
+    }
+    #buscaPortal:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22), 0 8px 24px rgba(16, 185, 129, 0.12);
+    }
+    [data-theme="dark"] #buscaPortal {
+      border-color: rgba(59, 130, 246, 0.65);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="dark"] #buscaPortal:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28), 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
   </style>
 </head>
 <body>
