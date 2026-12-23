@@ -525,7 +525,7 @@
                 style="background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); padding: 10px 20px; border-radius: 999px; font-size: 0.92rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s ease;">
           📲 Compartilhar Portal
         </button>
-    </div>
+      </div>
     </div>
   </section>
 
@@ -533,8 +533,20 @@
     <h2 id="ferramentas" class="section-title">Nossas Plataformas e Loja Parceira</h2>
     <p class="section-sub">Escolha uma das ferramentas gratuitas ou acesse nossa vitrine de ofertas e cursos selecionados.</p>
 
+    <div style="max-width: 620px; margin: 0 auto 26px;">
+      <input
+        type="search"
+        id="buscaPortal"
+        placeholder="🔎 Buscar ferramenta ou guia (ex.: gasolina, juros, remédio, voo, ônibus)..."
+        oninput="filtrarPortal()"
+        autocomplete="off"
+        style="width: 100%; padding: 13px 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.96rem; box-shadow: var(--shadow); outline: none; transition: border-color 0.2s ease;"
+      />
+      <div id="buscaStatus" style="font-size: 0.84rem; color: var(--muted); margin-top: 8px; text-align: center; min-height: 18px;"></div>
+    </div>
+
     <div class="cards-grid">
-      <article class="card">
+      <article class="card" data-keywords="calculadora matematica porcentagem regra de tres medidas datas conversor combustivel gasolina etanol alcool autonomia consumo carro desconto jogos offline">
         <div>
           <div class="card-header">
             <div class="card-icon icon-calc">🧮</div>
@@ -551,7 +563,7 @@
         <a href="https://calculatudobox.dukeprecisa.com.br" class="btn">Acessar CalculaTudoBox →</a>
       </article>
 
-      <article class="card">
+      <article class="card" data-keywords="investimento juros compostos rendimento cdb tesouro poupanca selic dinheiro aplicacao aporte financeiro simulador patrimonio metas">
         <div>
           <div class="card-header">
             <div class="card-icon icon-invest">📈</div>
@@ -568,7 +580,7 @@
         <a href="https://invescalc.dukeprecisa.com.br" class="btn btn-amber">Acessar InvesCalc →</a>
       </article>
 
-      <article class="card">
+      <article class="card" data-keywords="remedio medicamento farmacia preco generico similar referencia cmed anvisa ean saude economia drogaria">
         <div>
           <div class="card-header">
             <div class="card-icon icon-farma">💊</div>
@@ -585,7 +597,7 @@
         <a href="https://buscafarma.dukeprecisa.com.br" class="btn btn-emerald">Acessar BuscaFarma →</a>
       </article>
 
-      <article class="card">
+      <article class="card" data-keywords="viagem passagem onibus aviao voo carro gasolina combustivel rodoviaria aeroporto rota ibge distancia mapa">
         <div>
           <div class="card-header">
             <div class="card-icon icon-bus" aria-label="Ilustração de Avião e Ônibus">
@@ -626,7 +638,7 @@
         <a href="https://buscapassagem.dukeprecisa.com.br/" class="btn btn-cyan">Acessar BuscaPassagem →</a>
       </article>
 
-      <article class="card">
+      <article class="card" data-keywords="flipmilhas milhas passagem barata promocao oferta voo aviao onibus hotel pousada pacote viagem alerta whatsapp flipradar">
         <div>
           <div class="card-header">
             <div class="card-icon icon-flip">🛫</div>
@@ -643,7 +655,7 @@
         <a href="https://afiliados.flipmilhas.com/r/aokgdel" target="_blank" rel="nofollow sponsored noopener" class="btn btn-flip">Ver Ofertas na FlipMilhas ↗</a>
       </article>
 
-      <article class="card">
+      <article class="card" data-keywords="loja vitrine produto oferta eletronico curso online treinamento compra afiliado parceira">
         <div>
           <div class="card-header">
             <div class="card-icon icon-store">🛍️</div>
@@ -665,7 +677,7 @@
     <p class="section-sub">Conteúdo explicativo produzido pela equipe DuKêPrecisa para ajudar você a tomar melhores decisões financeiras, de saúde e viagem.</p>
 
     <div class="guides-grid">
-      <article class="guide-card">
+      <article class="guide-card" data-keywords="juros compostos investimento renda fixa aportes mensais patrimonio educacao financeira cdb tesouro poupanca">
         <div>
           <div class="guide-meta">Educação Financeira</div>
           <h3>Como funcionam os Juros Compostos e como planejar metas com aportes mensais</h3>
@@ -674,7 +686,7 @@
         <a href="guia-juros-compostos.html" class="btn btn-outline">Ler guia completo →</a>
       </article>
 
-      <article class="guide-card">
+      <article class="guide-card" data-keywords="cmed anvisa medicamento remedio farmacia pmc icms generico similar referencia preco maximo saude">
         <div>
           <div class="guide-meta">Saúde & Consumo</div>
           <h3>Tabela CMED/ANVISA: como funciona o preço máximo de medicamentos no Brasil</h3>
@@ -683,7 +695,7 @@
         <a href="guia-medicamentos-cmed.html" class="btn btn-outline">Ler guia completo →</a>
       </article>
 
-      <article class="guide-card">
+      <article class="guide-card" data-keywords="onibus viagem antt passagem direito passageiro bagagem poltrona convencional executivo semileito leito gratuidade remarcacao">
         <div>
           <div class="guide-meta">Transporte & Viagens</div>
           <h3>Direitos do passageiro de ônibus interestadual (ANTT), bagagem e classes de poltrona</h3>
@@ -692,7 +704,7 @@
         <a href="guia-passagens-onibus-antt.html" class="btn btn-outline">Ler guia completo →</a>
       </article>
 
-      <article class="guide-card">
+      <article class="guide-card" data-keywords="matematica porcentagem regra de tres desconto combustivel gasolina etanol alcool autonomia km l consumo carro">
         <div>
           <div class="guide-meta">Matemática Prática</div>
           <h3>Guia de cálculos do dia a dia: porcentagem, regra de três e consumo de combustível</h3>
@@ -861,6 +873,7 @@
       localStorage.setItem('dp_lgpd_ok', '1');
       document.getElementById('cookieBar').classList.remove('show');
     }
+
     async function compartilharPagina() {
       const titulo = document.title || "DuKêPrecisa";
       const texto = "Olha esse portal gratuito com calculadoras, comparador de remédios, passagens e simulador financeiro:";
@@ -880,6 +893,44 @@
         prompt("Copie o link abaixo para compartilhar:", url);
       }
     }
-</script>
+
+    function normalizarBusca(txt) {
+      return (txt || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function filtrarPortal() {
+      const input = document.getElementById("buscaPortal");
+      const status = document.getElementById("buscaStatus");
+      const termo = normalizarBusca(input ? input.value : "");
+      const cards = document.querySelectorAll(".cards-grid .card, .guides-grid .guide-card");
+      let encontrados = 0;
+
+      cards.forEach((card) => {
+        const textoVisivel = card.innerText || "";
+        const palavrasOcultas = card.getAttribute("data-keywords") || "";
+        const conteudoCompleto = normalizarBusca(textoVisivel + " " + palavrasOcultas);
+
+        if (!termo || conteudoCompleto.includes(termo)) {
+          card.style.display = "";
+          encontrados++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      if (!status) return;
+      if (!termo) {
+        status.textContent = "";
+      } else if (encontrados === 0) {
+        status.textContent = `Nenhum resultado para "${input.value.trim()}". Tente: calculadora, juros, remédio, ônibus ou voo.`;
+      } else {
+        status.textContent = `${encontrados} ${encontrados === 1 ? "resultado encontrado" : "resultados encontrados"}.`;
+      }
+    }
+  </script>
 </body>
 </html>
