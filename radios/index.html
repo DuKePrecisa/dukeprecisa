@@ -633,6 +633,46 @@
       <button type="submit" class="btn-search">🔎 Buscar</button>
     </form>
 
+    <select id="regionFilter" aria-label="Filtrar por região ou estado" style="padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.85rem; cursor: pointer;">
+     <option value="">🌎 Todo o Brasil</option>
+     <optgroup label="Regiões">
+      <option value="regiao:nordeste">Nordeste</option>
+      <option value="regiao:norte">Norte</option>
+      <option value="regiao:sudeste">Sudeste</option>
+      <option value="regiao:sul">Sul</option>
+      <option value="regiao:centro-oeste">Centro-Oeste</option>
+    </optgroup>
+    <optgroup label="Estados">
+      <option value="AC">Acre (AC)</option>
+      <option value="AL">Alagoas (AL)</option>
+      <option value="AP">Amapá (AP)</option>
+      <option value="AM">Amazonas (AM)</option>
+      <option value="BA">Bahia (BA)</option>
+      <option value="CE">Ceará (CE)</option>
+      <option value="DF">Distrito Federal (DF)</option>
+      <option value="ES">Espírito Santo (ES)</option>
+      <option value="GO">Goiás (GO)</option>
+      <option value="MA">Maranhão (MA)</option>
+      <option value="MT">Mato Grosso (MT)</option>
+      <option value="MS">Mato Grosso do Sul (MS)</option>
+      <option value="MG">Minas Gerais (MG)</option>
+      <option value="PA">Pará (PA)</option>
+      <option value="PB">Paraíba (PB)</option>
+      <option value="PR">Paraná (PR)</option>
+      <option value="PE">Pernambuco (PE)</option>
+      <option value="PI">Piauí (PI)</option>
+      <option value="RJ">Rio de Janeiro (RJ)</option>
+      <option value="RN">Rio Grande do Norte (RN)</option>
+      <option value="RS">Rio Grande do Sul (RS)</option>
+      <option value="RO">Rondônia (RO)</option>
+      <option value="RR">Roraima (RR)</option>
+      <option value="SC">Santa Catarina (SC)</option>
+      <option value="SP">São Paulo (SP)</option>
+      <option value="SE">Sergipe (SE)</option>
+      <option value="TO">Tocantins (TO)</option>
+     </optgroup>
+    </select>
+    
     <div class="tabs">
       <button type="button" id="tabTodas" class="tab-btn active" onclick="trocarAba('todas')">🇧🇷 Populares do Brasil</button>
       <button type="button" id="tabFavs" class="tab-btn" onclick="trocarAba('favs')">⭐ Minhas Favoritas (<span id="favCount">0</span>)</button>
@@ -928,6 +968,58 @@
       }
     }
 
+    const regionFilter = document.getElementById('regionFilter');
+
+    const REGIOES_BR = {
+      'regiao:nordeste': ['al', 'alagoas', 'ba', 'bahia', 'ce', 'ceara', 'ma', 'maranhao', 'pb', 'paraiba', 'pe', 'pernambuco', 'pi', 'piaui', 'rn', 'rio grande do norte', 'se', 'sergipe'],
+      'regiao:norte': ['ac', 'acre', 'ap', 'amapa', 'am', 'amazonas', 'pa', 'para', 'ro', 'rondonia', 'rr', 'roraima', 'to', 'tocantins'],
+      'regiao:sudeste': ['es', 'espirito santo', 'mg', 'minas gerais', 'rj', 'rio de janeiro', 'sp', 'sao paulo'],
+      'regiao:sul': ['pr', 'parana', 'rs', 'rio grande do sul', 'sc', 'santa catarina'],
+      'regiao:centro-oeste': ['df', 'distrito federal', 'go', 'goias', 'mt', 'mato grosso', 'ms', 'mato grosso do sul']
+    };
+
+    const SIGLAS_NOMES = {
+      AC: 'acre', AL: 'alagoas', AP: 'amapa', AM: 'amazonas', BA: 'bahia',
+      CE: 'ceara', DF: 'distrito federal', ES: 'espirito santo', GO: 'goias',
+      MA: 'maranhao', MT: 'mato grosso', MS: 'mato grosso do sul', MG: 'minas gerais',
+      PA: 'para', PB: 'paraiba', PR: 'parana', PE: 'pernambuco', PI: 'piaui',
+      RJ: 'rio de janeiro', RN: 'rio grande do norte', RS: 'rio grande do sul',
+      RO: 'rondonia', RR: 'roraima', SC: 'santa catarina', SP: 'sao paulo',
+      SE: 'sergipe', TO: 'tocantins'
+    };
+
+    function normalizarTexto(txt) {
+      return (txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    function filtrarPorRegiao(lista) {
+      const sel = regionFilter ? regionFilter.value : '';
+      if (!sel) return lista;
+
+      return lista.filter((st) => {
+        const estado = normalizarTexto(st.state);
+        const nome = normalizarTexto(st.name);
+        const tags = normalizarTexto(st.tags);
+        const texto = `${estado} ${nome} ${tags}`;
+
+        if (sel.startsWith('regiao:')) {
+          const termos = REGIOES_BR[sel] || [];
+          return termos.some((t) => estado === t || estado.includes(t) || (t.length > 2 && nome.includes(t)));
+        }
+
+        const sigla = sel.toLowerCase();
+        const nomeEstado = SIGLAS_NOMES[sel] || '';
+        return estado === sigla || estado.includes(nomeEstado) || texto.includes(` ${sigla}`) || texto.includes(nomeEstado);
+      });
+    }
+
+    if (regionFilter) {
+      regionFilter.addEventListener('change', () => {
+        const filtradas = filtrarPorRegiao(stations);
+        renderizarLista(filtradas);
+      });
+    }
+    
     // Sleep Timer (desligar automático)
     let sleepInterval = null;
     let sleepEnd = null;
