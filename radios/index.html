@@ -804,6 +804,7 @@
     function sintonizar(station, index) {
       currentStation = station;
       currentIndex = index;
+      localStorage.setItem('dp_radio_last', JSON.stringify(station));
       lcdStation.textContent = station.name || 'Rádio sem nome';
       lcdFreq.textContent = (station.state || station.countrycode || 'BR').toUpperCase() + ' • AO VIVO';
       lcdBitrate.textContent = station.bitrate ? `${station.bitrate} kbps` : 'WEB STREAM';
