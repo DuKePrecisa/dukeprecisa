@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWGNH2WX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>Rádio Digital Online — DuKêPrecisa | Ouça Rádios FM do Brasil ao Vivo</title>
+  <meta name="description" content="Ouça rádios FM do Brasil ao vivo grátis no Rádio Digital DuKêPrecisa. Player estilo rádio digital com 20 skins, relógio digital, sleep timer, busca por gênero, favoritos e PWA." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rádio DuKê" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="canonical" href="https://dukeprecisa.com.br/radios/" />
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6508271443030056" crossorigin="anonymous"></script>
+
+  <script>
+    (function() {
+      const saved = localStorage.getItem('dp_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --accent: #10b981;
+      --lcd-bg: #071318;
+      --lcd-text: #4ade80;
+      --lcd-sub: #38bdf8;
+      --chassis: linear-gradient(145deg, #1e293b, #0f172a);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg: #090e1a;
+      --surface: #131c31;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #24324d;
+      --primary: #3b82f6;
+      --accent: #10b981;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-sm {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-pwa { background: #10b981; border-color: #34d399; }
+    .btn-pwa.hidden { display: none; }
+
+    /* CHASSI DO RÁDIO DIGITAL */
+    .radio-unit {
+      background: var(--chassis);
+      border: 2px solid #334155;
+      border-radius: 24px;
+      padding: 22px;
+      margin: 22px auto 26px;
+      color: #f8fafc;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .radio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+    .on-air {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .on-air.live { color: #ef4444; }
+    .on-air .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #475569;
+    }
+    .on-air.live .dot {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* VISOR LCD DIGITAL */
+    .lcd-screen {
+      background: var(--lcd-bg);
+      border: 2px solid #1e3a4a;
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-family: "Courier New", Courier, monospace;
+      box-shadow: inset 0 4px 16px rgba(0,0,0,0.75);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .lcd-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .lcd-clock {
+      color: var(--lcd-text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+    }
+    .lcd-station {
+      font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+      font-weight: 700;
+      color: var(--lcd-text);
+      text-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lcd-song {
+      font-size: 0.95rem;
+      color: var(--lcd-sub);
+      margin-top: 6px;
+      min-height: 22px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lcd-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 22px;
+      margin-top: 12px;
+    }
+    .lcd-bars span {
+      width: 6px;
+      height: 4px;
+      background: var(--lcd-text);
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+    .lcd-bars.playing span { animation: eq 0.9s infinite ease-in-out; }
+    .lcd-bars.playing span:nth-child(2n) { animation-delay: 0.2s; }
+    .lcd-bars.playing span:nth-child(3n) { animation-delay: 0.4s; }
+    .lcd-bars.playing span:nth-child(4n) { animation-delay: 0.1s; }
+    @keyframes eq { 0%,100% { height: 5px; } 50% { height: 22px; } }
+
+    /* CONTROLES DO RÁDIO */
+    .radio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .btn-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ctrl-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .ctrl-btn:hover { background: #334155; }
+    .ctrl-btn:active { transform: scale(0.97); }
+    .ctrl-play { background: #10b981; border-color: #34d399; color: #052e16; padding: 11px 24px; }
+    .ctrl-play:hover { background: #34d399; }
+    .ctrl-fav.active { background: #f59e0b; border-color: #fbbf24; color: #451a03; }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      min-width: 190px;
+    }
+    .volume-wrap input[type="range"] { flex: 1; accent-color: #10b981; cursor: pointer; }
+
+    /* PAINEL SLEEP TIMER + SKINS */
+    .timer-panel {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .timer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .timer-panel select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .timer-status {
+      font-family: "Courier New", monospace;
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    /* 20 SKINS DO APARELHO */
+    .radio-unit[data-skin="modern"] {
+      --chassis: linear-gradient(145deg, #1e293b, #0f172a);
+      --lcd-bg: #071318; --lcd-text: #4ade80; --lcd-sub: #38bdf8;
+      border-color: #334155;
+    }
+    .radio-unit[data-skin="retro"] {
+      --chassis: linear-gradient(145deg, #2c2623, #181412);
+      --lcd-bg: #1c1006; --lcd-text: #fb923c; --lcd-sub: #fde047;
+      border-color: #78350f;
+    }
+    .radio-unit[data-skin="phosphor"] {
+      --chassis: linear-gradient(145deg, #050a05, #000000);
+      --lcd-bg: #021104; --lcd-text: #22c55e; --lcd-sub: #86efac;
+      border-color: #14532d;
+    }
+    .radio-unit[data-skin="clean"] {
+      --chassis: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+      --lcd-bg: #0f172a; --lcd-text: #38bdf8; --lcd-sub: #e2e8f0;
+      color: #0f172a; border-color: #94a3b8;
+    }
+    .radio-unit[data-skin="wood"] {
+      --chassis: linear-gradient(145deg, #5c3a21, #3b2314);
+      --lcd-bg: #1f140d; --lcd-text: #fcd34d; --lcd-sub: #f59e0b;
+      border-color: #92400e;
+    }
+    .radio-unit[data-skin="cyberpunk"] {
+      --chassis: linear-gradient(145deg, #1b0a2a, #090314);
+      --lcd-bg: #0d0221; --lcd-text: #f43f5e; --lcd-sub: #22d3ee;
+      border-color: #c026d3;
+    }
+    .radio-unit[data-skin="carblue"] {
+      --chassis: linear-gradient(145deg, #111827, #030712);
+      --lcd-bg: #020b1f; --lcd-text: #3b82f6; --lcd-sub: #93c5fd;
+      border-color: #1d4ed8;
+    }
+    .radio-unit[data-skin="gold"] {
+      --chassis: linear-gradient(145deg, #1f1b13, #0c0a07);
+      --lcd-bg: #120f08; --lcd-text: #fbbf24; --lcd-sub: #fde68a;
+      border-color: #b45309;
+    }
+    .radio-unit[data-skin="sportred"] {
+      --chassis: linear-gradient(145deg, #2b0f12, #120608);
+      --lcd-bg: #1a0507; --lcd-text: #f87171; --lcd-sub: #fca5a5;
+      border-color: #991b1b;
+    }
+    .radio-unit[data-skin="ocean"] {
+      --chassis: linear-gradient(145deg, #0c4a6e, #082f49);
+      --lcd-bg: #041d2e; --lcd-text: #2dd4bf; --lcd-sub: #7dd3fc;
+      border-color: #0284c7;
+    }
+    .radio-unit[data-skin="synthwave"] {
+      --chassis: linear-gradient(145deg, #3b0764, #1e1b4b);
+      --lcd-bg: #13092b; --lcd-text: #e879f9; --lcd-sub: #fb7185;
+      border-color: #9333ea;
+    }
+    .radio-unit[data-skin="military"] {
+      --chassis: linear-gradient(145deg, #3f4d36, #252f1f);
+      --lcd-bg: #121a0f; --lcd-text: #a3e635; --lcd-sub: #bef264;
+      border-color: #4d7c0f;
+    }
+    .radio-unit[data-skin="pink"] {
+      --chassis: linear-gradient(145deg, #fce7f3, #fbcfe8);
+      --lcd-bg: #500724; --lcd-text: #f472b6; --lcd-sub: #fbcfe8;
+      color: #4c0519; border-color: #f472b6;
+    }
+    .radio-unit[data-skin="ice"] {
+      --chassis: linear-gradient(145deg, #f8fafc, #e0f2fe);
+      --lcd-bg: #0c4a6e; --lcd-text: #e0f2fe; --lcd-sub: #7dd3fc;
+      color: #0f172a; border-color: #7dd3fc;
+    }
+    .radio-unit[data-skin="carbon"] {
+      --chassis: repeating-linear-gradient(45deg, #111 0px, #111 4px, #1a1a1a 4px, #1a1a1a 8px);
+      --lcd-bg: #000000; --lcd-text: #e2e8f0; --lcd-sub: #94a3b8;
+      border-color: #404040;
+    }
+    .radio-unit[data-skin="brasil"] {
+      --chassis: linear-gradient(145deg, #14532d, #052e16);
+      --lcd-bg: #072213; --lcd-text: #facc15; --lcd-sub: #4ade80;
+      border-color: #eab308;
+    }
+    .radio-unit[data-skin="coffee"] {
+      --chassis: linear-gradient(145deg, #4a3525, #2b1d12);
+      --lcd-bg: #1c130b; --lcd-text: #d6c2a8; --lcd-sub: #a88f70;
+      border-color: #7c5c43;
+    }
+    .radio-unit[data-skin="turquoise"] {
+      --chassis: linear-gradient(145deg, #134e4a, #042f2e);
+      --lcd-bg: #021d1c; --lcd-text: #5eead4; --lcd-sub: #99f6e4;
+      border-color: #14b8a6;
+    }
+    .radio-unit[data-skin="sunset"] {
+      --chassis: linear-gradient(145deg, #7c2d12, #4c0519);
+      --lcd-bg: #290b08; --lcd-text: #fdba74; --lcd-sub: #fda4af;
+      border-color: #f97316;
+    }
+    .radio-unit[data-skin="contrast"] {
+      --chassis: linear-gradient(145deg, #000000, #0a0a0a);
+      --lcd-bg: #000000; --lcd-text: #ffff00; --lcd-sub: #ffffff;
+      border-color: #ffffff;
+    }
+    .radio-unit[data-skin="clean"] .radio-top,
+    .radio-unit[data-skin="clean"] .volume-wrap,
+    .radio-unit[data-skin="clean"] .timer-panel,
+    .radio-unit[data-skin="pink"] .radio-top,
+    .radio-unit[data-skin="pink"] .volume-wrap,
+    .radio-unit[data-skin="pink"] .timer-panel,
+    .radio-unit[data-skin="ice"] .radio-top,
+    .radio-unit[data-skin="ice"] .volume-wrap,
+    .radio-unit[data-skin="ice"] .timer-panel {
+      color: #334155;
+    }
+
+    /* BUSCA E FILTROS */
+    .search-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr 190px auto;
+      gap: 10px;
+    }
+    .search-bar input, .search-bar select {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-bar input:focus, .search-bar select:focus { border-color: var(--primary); }
+    .btn-search {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* GRADE DE RÁDIOS */
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .station-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .station-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .station-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(16,185,129,0.25); }
+    .station-name { font-weight: 700; font-size: 0.96rem; line-height: 1.3; }
+    .station-meta { font-size: 0.78rem; color: var(--muted); }
+    .station-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--accent); font-weight: 700; }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 32px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .info-box h2 { color: var(--text); font-size: 1.15rem; margin-bottom: 8px; }
+
+    footer {
+      background: #090e1a;
+      color: #94a3b8;
+      padding: 28px 0;
+      font-size: 0.85rem;
+      border-top: 1px solid #1e293b;
+      text-align: center;
+    }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-bottom: 12px; }
+    .footer-links a { color: #cbd5e1; }
+    .footer-links a:hover { color: #fff; text-decoration: underline; }
+
+    @media (max-width: 720px) {
+      .search-bar { grid-template-columns: 1fr; }
+      .radio-controls { flex-direction: column; align-items: stretch; }
+      .volume-wrap { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="https://dukeprecisa.com.br/" class="brand">📻 Rádio DuKêPrecisa</a>
+      <div class="nav-actions">
+        <button type="button" id="btnPwaInstall" class="btn-sm btn-pwa" onclick="triggerPwaInstall()">📲 Instalar App</button>
+        <button type="button" class="btn-sm" onclick="compartilharPagina()">🔗 Compartilhar</button>
+        <button type="button" id="themeToggle" class="btn-sm" onclick="toggleTheme()">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- APARELHO DE RÁDIO DIGITAL -->
+    <section class="radio-unit" data-skin="modern" aria-label="Player de Rádio Digital">
+      <div class="radio-top">
+        <span>DUKÊPRECISA • DIGITAL TUNER FM/WEB</span>
+        <span id="onAirBadge" class="on-air"><span class="dot"></span> <span id="onAirText">EM ESPERA</span></span>
+      </div>
+
+      <div class="lcd-screen">
+        <div class="lcd-label">
+          <span id="lcdFreq">FM WEB • HTTPS</span>
+          <span id="lcdClock" class="lcd-clock">00:00</span>
+          <span id="lcdBitrate">-- kbps</span>
+        </div>
+        <div id="lcdStation" class="lcd-station">Selecione uma rádio abaixo</div>
+        <div id="lcdSong" class="lcd-song">♪ Pronto para sintonizar emissoras do Brasil</div>
+        <div id="eqBars" class="lcd-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <audio id="radioAudio" preload="none"></audio>
+
+      <div class="radio-controls">
+        <div class="btn-group">
+          <button type="button" id="btnPlayPause" class="ctrl-btn ctrl-play" onclick="togglePlay()">▶ Tocar</button>
+          <button type="button" class="ctrl-btn" onclick="tocarAnterior()">⏮</button>
+          <button type="button" class="ctrl-btn" onclick="tocarProxima()">⏭</button>
+          <button type="button" id="btnFav" class="ctrl-btn ctrl-fav" onclick="toggleFavoritoAtual()">☆ Favoritar</button>
+        </div>
+
+        <div class="volume-wrap">
+          <span>🔊</span>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.85" oninput="mudarVolume(this.value)" />
+          <span id="volLabel">85%</span>
+        </div>
+      </div>
+
+      <div class="timer-panel">
+        <div class="timer-group">
+          <span>😴 <strong>Desligar em:</strong></span>
+          <select id="sleepSelect" onchange="configurarSleep(this.value)">
+            <option value="0">Desativado</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+            <option value="60">1 hora</option>
+            <option value="90">1h30</option>
+          </select>
+          <span id="sleepStatus" class="timer-status"></span>
+        </div>
+
+        <div class="timer-group">
+          <span>🎨 <strong>Skin:</strong></span>
+          <select id="skinSelect" onchange="mudarSkin(this.value)" aria-label="Escolher visual do rádio">
+            <optgroup label="Clássicos & Modernos">
+              <option value="modern">1. Digital Moderno</option>
+              <option value="clean">2. Prata Clean</option>
+              <option value="ice">3. Branco Gelo</option>
+              <option value="carbon">4. Carbono Black</option>
+              <option value="gold">5. Dourado Luxo</option>
+            </optgroup>
+            <optgroup label="Retrô & Vintage">
+              <option value="retro">6. Retrô Âmbar</option>
+              <option value="wood">7. Madeira Vintage</option>
+              <option value="coffee">8. Café Sepia</option>
+              <option value="military">9. Militar Oliva</option>
+              <option value="phosphor">10. Verde Fósforo</option>
+            </optgroup>
+            <optgroup label="Neon & Vibrantes">
+              <option value="cyberpunk">11. Cyberpunk Neon</option>
+              <option value="synthwave">12. Roxo Synthwave</option>
+              <option value="carblue">13. Som de Carro Azul</option>
+              <option value="sportred">14. Vermelho Esportivo</option>
+              <option value="turquoise">15. Turquesa Neon</option>
+            </optgroup>
+            <optgroup label="Cores & Temáticos">
+              <option value="ocean">16. Oceano Profundo</option>
+              <option value="sunset">17. Pôr do Sol</option>
+              <option value="brasil">18. Verde e Amarelo</option>
+              <option value="pink">19. Rosa Pastel</option>
+              <option value="contrast">20. Alto Contraste</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSCA E FILTROS -->
+    <form class="search-bar" onsubmit="event.preventDefault(); buscarRadios();">
+      <input type="search" id="inputBusca" placeholder="Buscar rádio por nome ou cidade (ex.: Jovem Pan, Mirante, Sertanejo)..." />
+      <select id="selectGenero" onchange="buscarRadios()">
+        <option value="">Todos os gêneros</option>
+        <option value="pop">Pop / Hits</option>
+        <option value="sertanejo">Sertanejo</option>
+        <option value="forro">Forró</option>
+        <option value="news">Notícias / Jornalismo</option>
+        <option value="gospel">Gospel</option>
+        <option value="rock">Rock</option>
+        <option value="flashback">Flashback / Antigas</option>
+        <option value="mpb">MPB</option>
+      </select>
+      <button type="submit" class="btn-search">🔎 Buscar</button>
+    </form>
+
+    <div class="tabs">
+      <button type="button" id="tabTodas" class="tab-btn active" onclick="trocarAba('todas')">🇧🇷 Populares do Brasil</button>
+      <button type="button" id="tabFavs" class="tab-btn" onclick="trocarAba('favs')">⭐ Minhas Favoritas (<span id="favCount">0</span>)</button>
+    </div>
+
+    <div id="statusMsg" style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">Carregando emissoras...</div>
+    <section id="stationsGrid" class="stations-grid" aria-live="polite"></section>
+
+    <section class="info-box">
+      <h2>Sobre o Rádio Digital DuKêPrecisa</h2>
+      <p>O <strong>Rádio Digital DuKêPrecisa</strong> reúne emissoras FM e web rádios públicas do Brasil com transmissão direta pelos servidores oficiais de cada rádio (utilizando o diretório colaborativo <em>Radio Browser</em>). Escolha entre 20 estilos visuais (skins), salve suas rádios favoritas e use o <strong>Sleep Timer</strong> para desligar automaticamente.</p>
+      <p style="margin-top:8px;">Aviso: não hospedamos nem retransmitimos áudio em nossos servidores. Caso alguma rádio esteja fora do ar, escolha outra emissora ou tente novamente em instantes.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://dukeprecisa.com.br/">Portal DuKêPrecisa</a>
+        <a href="termos.html">Termos de Uso e Direitos Autorais</a>
+        <a href="https://dukeprecisa.com.br/privacidade.html">Política de Privacidade</a>
+        <a href="https://dukeprecisa.com.br/contato.html">Contato</a>
+      </div>
+      <p>© <span id="year"></span> DuKêPrecisa — Rádio Digital Online. Os áudios pertencem às respectivas emissoras oficiais.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Relógio digital no visor LCD
+    function atualizarRelogio() {
+      const agora = new Date();
+      const hh = String(agora.getHours()).padStart(2, '0');
+      const mm = String(agora.getMinutes()).padStart(2, '0');
+      document.getElementById('lcdClock').textContent = `${hh}:${mm}`;
+    }
+    atualizarRelogio();
+    setInterval(atualizarRelogio, 1000);
+
+    // Tema claro/escuro
+    function syncTheme() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('themeToggle').textContent = dark ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (dark) { document.documentElement.removeAttribute('data-theme'); localStorage.setItem('dp_theme', 'light'); }
+      else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('dp_theme', 'dark'); }
+      syncTheme();
+    }
+    syncTheme();
+
+    // Skins do aparelho
+    function mudarSkin(skin) {
+      const unit = document.querySelector('.radio-unit');
+      if (!unit) return;
+      unit.setAttribute('data-skin', skin);
+      localStorage.setItem('dp_radio_skin', skin);
+    }
+    const skinSalva = localStorage.getItem('dp_radio_skin') || 'modern';
+    document.getElementById('skinSelect').value = skinSalva;
+    mudarSkin(skinSalva);
+
+    // PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+    let deferredPrompt = null;
+    const btnPwa = document.getElementById('btnPwaInstall');
+    if (window.matchMedia('(display-mode: standalone)').matches) btnPwa.classList.add('hidden');
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      btnPwa.classList.remove('hidden');
+    });
+    function triggerPwaInstall() {
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+      else { alert('Para instalar no celular: no Chrome toque em ⋮ → "Instalar aplicativo"; no iPhone (Safari) toque em Compartilhar → "Adicionar à Tela de Início".'); }
+    }
+
+    // Compartilhar
+    async function compartilharPagina() {
+      const texto = currentStation
+        ? `Estou ouvindo ${currentStation.name} ao vivo no Rádio Digital DuKêPrecisa:`
+        : 'Ouça rádios FM do Brasil ao vivo grátis no Rádio Digital DuKêPrecisa:';
+      const url = window.location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title: document.title, text: texto, url }); } catch (e) {}
+        return;
+      }
+      try { await navigator.clipboard.writeText(`${texto} ${url}`); alert('Link copiado!'); } catch (e) {}
+    }
+
+    // Estado do Rádio
+    const audio = document.getElementById('radioAudio');
+    const eqBars = document.getElementById('eqBars');
+    const onAirBadge = document.getElementById('onAirBadge');
+    const onAirText = document.getElementById('onAirText');
+    const lcdStation = document.getElementById('lcdStation');
+    const lcdSong = document.getElementById('lcdSong');
+    const lcdBitrate = document.getElementById('lcdBitrate');
+    const lcdFreq = document.getElementById('lcdFreq');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const btnFav = document.getElementById('btnFav');
+
+    let stations = [];
+    let favorites = JSON.parse(localStorage.getItem('dp_radio_favs') || '[]');
+    let currentStation = null;
+    let currentIndex = -1;
+    let currentTab = 'todas';
+
+    audio.volume = 0.85;
+    document.getElementById('favCount').textContent = favorites.length;
+
+    function mudarVolume(v) {
+      audio.volume = Number(v);
+      document.getElementById('volLabel').textContent = Math.round(v * 100) + '%';
+    }
+
+    function atualizarBotaoFav() {
+      if (!currentStation) { btnFav.classList.remove('active'); btnFav.textContent = '☆ Favoritar'; return; }
+      const isFav = favorites.some(f => f.stationuuid === currentStation.stationuuid);
+      btnFav.classList.toggle('active', isFav);
+      btnFav.textContent = isFav ? '★ Favorita' : '☆ Favoritar';
+    }
+
+    function toggleFavoritoAtual() {
+      if (!currentStation) return;
+      const idx = favorites.findIndex(f => f.stationuuid === currentStation.stationuuid);
+      if (idx >= 0) favorites.splice(idx, 1);
+      else favorites.unshift(currentStation);
+      localStorage.setItem('dp_radio_favs', JSON.stringify(favorites));
+      document.getElementById('favCount').textContent = favorites.length;
+      atualizarBotaoFav();
+      if (currentTab === 'favs') renderStations(favorites);
+    }
+
+    function sintonizar(station, index) {
+      currentStation = station;
+      currentIndex = index;
+      lcdStation.textContent = station.name || 'Rádio sem nome';
+      lcdFreq.textContent = (station.state || station.countrycode || 'BR').toUpperCase() + ' • AO VIVO';
+      lcdBitrate.textContent = station.bitrate ? `${station.bitrate} kbps` : 'WEB STREAM';
+      lcdSong.textContent = station.tags
+        ? `♪ Estilo: ${station.tags.split(',').slice(0, 3).join(' • ')}`
+        : '♪ Conectando ao fluxo de áudio oficial...';
+
+      audio.src = station.url_resolved;
+      audio.play().then(() => {
+        setPlayingUI(true);
+      }).catch(() => {
+        setPlayingUI(false);
+        lcdSong.textContent = '⚠ Esta emissora está fora do ar ou bloqueou reprodução direta.';
+      });
+
+      atualizarBotaoFav();
+      document.querySelectorAll('.station-card').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+    }
+
+    function setPlayingUI(isPlaying) {
+      btnPlayPause.textContent = isPlaying ? '⏸ Pausar' : '▶ Tocar';
+      eqBars.classList.toggle('playing', isPlaying);
+      onAirBadge.classList.toggle('live', isPlaying);
+      onAirText.textContent = isPlaying ? 'NO AR' : 'PAUSADO';
+    }
+
+    function togglePlay() {
+      if (!currentStation && stations.length > 0) { sintonizar(stations[0], 0); return; }
+      if (audio.paused) { audio.play().then(() => setPlayingUI(true)).catch(() => {}); }
+      else { audio.pause(); setPlayingUI(false); }
+    }
+
+    function tocarProxima() {
+      const lista = currentTab === 'favs' ? favorites : stations;
+      if (!lista.length) return;
+      const next = (currentIndex + 1) % lista.length;
+      sintonizar(lista[next], next);
+    }
+
+    function tocarAnterior() {
+      const lista = currentTab === 'favs' ? favorites : stations;
+      if (!lista.length) return;
+      const prev = (currentIndex - 1 + lista.length) % lista.length;
+      sintonizar(lista[prev], prev);
+    }
+
+    audio.addEventListener('playing', () => setPlayingUI(true));
+    audio.addEventListener('pause', () => setPlayingUI(false));
+    audio.addEventListener('error', () => {
+      setPlayingUI(false);
+      lcdSong.textContent = '⚠ Falha ao conectar nesta rádio. Tente outra emissora.';
+    });
+
+    function renderStations(list) {
+      const grid = document.getElementById('stationsGrid');
+      grid.innerHTML = '';
+      if (!list.length) {
+        grid.innerHTML = '<p style="color:var(--muted);">Nenhuma rádio encontrada.</p>';
+        return;
+      }
+      list.forEach((st, idx) => {
+        const card = document.createElement('div');
+        card.className = 'station-card' + (currentStation && currentStation.stationuuid === st.stationuuid ? ' active' : '');
+        card.innerHTML = `
+          <div>
+            <div class="station-name">${st.name}</div>
+            <div class="station-meta">${st.state ? st.state + ' • ' : ''}${st.tags ? st.tags.split(',')[0] : 'Rádio Online'}</div>
+          </div>
+          <div class="station-footer">
+            <span>▶ Sintonizar</span>
+            <span>${st.bitrate ? st.bitrate + ' kbps' : 'FM'}</span>
+          </div>
+        `;
+        card.onclick = () => sintonizar(st, idx);
+        grid.appendChild(card);
+      });
+    }
+
+    function trocarAba(tab) {
+      currentTab = tab;
+      document.getElementById('tabTodas').classList.toggle('active', tab === 'todas');
+      document.getElementById('tabFavs').classList.toggle('active', tab === 'favs');
+      if (tab === 'favs') {
+        document.getElementById('statusMsg').textContent = `${favorites.length} rádio(s) favorita(s).`;
+        renderStations(favorites);
+      } else {
+        document.getElementById('statusMsg').textContent = `${stations.length} emissora(s) encontrada(s).`;
+        renderStations(stations);
+      }
+    }
+
+    async function buscarRadios() {
+      const nome = document.getElementById('inputBusca').value.trim();
+      const tag = document.getElementById('selectGenero').value;
+      const status = document.getElementById('statusMsg');
+      status.textContent = 'Buscando emissoras ao vivo...';
+
+      const params = new URLSearchParams({
+        countrycode: 'BR',
+        hidebroken: 'true',
+        order: 'votes',
+        reverse: 'true',
+        limit: '48'
+      });
+      if (nome) params.set('name', nome);
+      if (tag) params.set('tag', tag);
+
+      try {
+        const res = await fetch(`https://de1.api.radio-browser.info/json/stations/search?${params.toString()}`);
+        const data = await res.json();
+        stations = data.filter(s => s.url_resolved && s.url_resolved.startsWith('https://'));
+        currentTab = 'todas';
+        document.getElementById('tabTodas').classList.add('active');
+        document.getElementById('tabFavs').classList.remove('active');
+        status.textContent = `${stations.length} emissora(s) pronta(s) para tocar.`;
+        renderStations(stations);
+      } catch (err) {
+        status.textContent = 'Erro ao carregar a lista de rádios. Tente novamente.';
+      }
+    }
+
+    // Sleep Timer (desligar automático)
+    let sleepInterval = null;
+    let sleepEnd = null;
+
+    function configurarSleep(minutos) {
+      const status = document.getElementById('sleepStatus');
+      clearInterval(sleepInterval);
+      sleepInterval = null;
+      sleepEnd = null;
+
+      const min = Number(minutos);
+      if (!min) {
+        status.textContent = '';
+        return;
+      }
+
+      sleepEnd = Date.now() + min * 60 * 1000;
+      atualizarSleepStatus();
+      sleepInterval = setInterval(() => {
+        if (Date.now() >= sleepEnd) {
+          clearInterval(sleepInterval);
+          sleepInterval = null;
+          audio.pause();
+          setPlayingUI(false);
+          document.getElementById('sleepSelect').value = '0';
+          status.textContent = 'Desligado pelo timer';
+          lcdSong.textContent = '😴 Rádio desligada automaticamente.';
+        } else {
+          atualizarSleepStatus();
+        }
+      }, 1000);
+    }
+
+    function atualizarSleepStatus() {
+      const status = document.getElementById('sleepStatus');
+      const rest = Math.max(0, Math.ceil((sleepEnd - Date.now()) / 1000));
+      const m = String(Math.floor(rest / 60)).padStart(2, '0');
+      const s = String(rest % 60).padStart(2, '0');
+      status.textContent = `(${m}:${s})`;
+    }
+
+    // Carrega as populares do Brasil ao abrir
+    buscarRadios();
+  </script>
+</body>
+</html>
