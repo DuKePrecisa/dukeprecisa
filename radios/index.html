@@ -969,6 +969,28 @@
       status.textContent = `(${m}:${s})`;
     }
 
+    // Restaura a última rádio ouvida (ou a primeira favorita, se houver)
+    function restaurarUltimaRadio() {
+      const lastRaw = localStorage.getItem('dp_radio_last');
+      let st = null;
+      if (lastRaw) {
+        try { st = JSON.parse(lastRaw); } catch (e) {}
+      } else if (favorites.length > 0) {
+        st = favorites[0];
+      }
+      if (!st || !st.url_resolved) return;
+
+      currentStation = st;
+      lcdStation.textContent = st.name || 'Rádio salva';
+      lcdFreq.textContent = (st.state || st.countrycode || 'BR').toUpperCase() + ' • ÚLTIMA OUVINDA';
+      lcdBitrate.textContent = st.bitrate ? `${st.bitrate} kbps` : 'WEB STREAM';
+      lcdSong.textContent = '♪ Clique em ▶ Tocar para continuar ouvindo';
+      audio.src = st.url_resolved;
+      atualizarBotaoFav();
+    }
+
+    restaurarUltimaRadio();
+    
     // Carrega as populares do Brasil ao abrir
     buscarRadios();
   </script>
