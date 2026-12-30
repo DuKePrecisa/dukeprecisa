@@ -784,16 +784,28 @@
     }
 
     // Compartilhar
-    async function compartilharPagina() {
+     async function compartilharPagina() {
+      const urlObj = new URL(window.location.origin + window.location.pathname);
+      if (currentStation && currentStation.stationuuid) {
+        urlObj.searchParams.set('radio', currentStation.stationuuid);
+        if (currentStation.name) urlObj.searchParams.set('nome', currentStation.name);
+      }
+      const url = urlObj.toString();
+
       const texto = currentStation
         ? `Estou ouvindo ${currentStation.name} ao vivo no Rádio Digital DuKêPrecisa:`
         : 'Ouça rádios FM do Brasil ao vivo grátis no Rádio Digital DuKêPrecisa:';
-      const url = window.location.href;
+
       if (navigator.share) {
         try { await navigator.share({ title: document.title, text: texto, url }); } catch (e) {}
         return;
       }
-      try { await navigator.clipboard.writeText(`${texto} ${url}`); alert('Link copiado!'); } catch (e) {}
+      try {
+        await navigator.clipboard.writeText(`${texto} ${url}`);
+        alert('Link copiado! Agora é só colar onde quiser.');
+      } catch (e) {
+        prompt('Copie o link abaixo para compartilhar:', url);
+      }
     }
 
     // Estado do Rádio
@@ -997,15 +1009,21 @@
       const status = document.getElementById('statusMsg');
       status.textContent = 'Buscando emissoras ao vivo...';
 
+      const selRegiao = regionFilter ? regionFilter.value : '';
+
       const params = new URLSearchParams({
         countrycode: 'BR',
         hidebroken: 'true',
         order: 'votes',
         reverse: 'true',
-        limit: '48'
+        limit: selRegiao ? '200' : '48'
       });
       if (nome) params.set('name', nome);
       if (tag) params.set('tag', tag);
+
+      if (selRegiao && !selRegiao.startsWith('regiao:') && SIGLAS_NOMES[selRegiao]) {
+        params.set('state', SIGLAS_NOMES[selRegiao]);
+      }
 
       try {
         const res = await fetch(`https://de1.api.radio-browser.info/json/stations/search?${params.toString()}`);
@@ -1084,6 +1102,26 @@
     }
 
     restaurarUltimaRadio();
+      async function carregarRadioDaUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const radioUuid = params.get('radio');
+      if (!radioUuid) return;
+
+      lcdStation.textContent = params.get('nome') || 'Carregando rádio...';
+      lcdSong.textContent = '♪ Buscando emissora compartilhada...';
+
+      try {
+        const res = await fetch(`https://de1.api.radio-browser.info/json/stations/byuuid/${encodeURIComponent(radioUuid)}`);
+        const data = await res.json();
+        const st = Array.isArray(data) ? data[0] : null;
+        if (st && st.url_resolved) {
+          sintonizar(st, -1);
+        }
+      } catch (err) {
+        lcdSong.textContent = '⚠ Não foi possível carregar a rádio compartilhada.';
+      }
+    }
+    carregarRadioDaUrl();
 
     // Carrega as populares do Brasil ao abrir
     buscarRadios();
