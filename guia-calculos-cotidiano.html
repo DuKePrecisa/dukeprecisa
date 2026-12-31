@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guia de Cálculos do Dia a Dia: Porcentagem, Regra de Três e Combustível | DuKêPrecisa</title>
-  <meta name="description" content="Aprenda a fazer os principais cálculos práticos do cotidiano: descontos percentuais, regra de três simples, consumo de combustível em km/l e etanol x gasolina." />
+  <title>Guia de Cálculos do Dia a Dia: Porcentagem, Regra de Três, IMC, TMB e Datas | DuKêPrecisa</title>
+  <meta name="description" content="Aprenda a fazer os principais cálculos práticos do cotidiano: descontos percentuais, regra de três simples e inversa, consumo de combustível, IMC, TMB e cálculo de datas históricas." />
   <link rel="canonical" href="https://dukeprecisa.com.br/guia-calculos-cotidiano.html" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6508271443030056" crossorigin="anonymous"></script>
   <style>
@@ -15,33 +15,103 @@
     article { background: #fff; margin: 32px auto; padding: 36px; border-radius: 16px; border: 1px solid #e2e8f0; }
     .tag { display: inline-block; background: #eff6ff; color: #1d4ed8; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 12px; }
     h1 { font-size: 1.95rem; line-height: 1.25; margin-bottom: 14px; }
-    h2 { font-size: 1.3rem; margin: 28px 0 10px; color: #1d4ed8; }
+    h2 { font-size: 1.3rem; margin: 30px 0 10px; color: #1d4ed8; }
+    h3 { font-size: 1.05rem; margin: 18px 0 8px; color: #0f172a; }
     p, li { color: #334155; margin-bottom: 14px; }
+    code { background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 6px; font-size: 0.92em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .formula-box { background: #f8fafc; border-left: 4px solid #1d4ed8; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0 18px; font-size: 0.95rem; color: #1e293b; }
+    .note-box { background: #fffbeb; border: 1px solid #fde68a; padding: 14px 18px; border-radius: 10px; margin: 16px 0; font-size: 0.92rem; color: #78350f; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 0.92rem; }
+    th, td { border: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
     .cta-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 22px; border-radius: 14px; margin-top: 28px; }
     .btn { display: inline-block; background: #1d4ed8; color: #fff; padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; margin-top: 8px; }
+    @media (max-width: 600px) {
+      article { padding: 22px 18px; margin: 20px auto; }
+      h1 { font-size: 1.55rem; }
+    }
   </style>
 </head>
 <body>
   <header><div class="container"><a href="/">← Voltar para DuKêPrecisa</a></div></header>
   <article class="container">
     <span class="tag">Matemática Prática</span>
-    <h1>Guia de Cálculos do Dia a Dia: Porcentagem, Regra de Três e Consumo de Combustível</h1>
-    <p>Dominar algumas relações matemáticas simples ajuda a conferir descontos em lojas, dimensionar receitas ou materiais e controlar os gastos mensais com transporte. Veja como aplicar os três cálculos mais úteis da rotina.</p>
+    <h1>Guia de Cálculos do Dia a Dia: Porcentagem, Regra de Três, Combustível, IMC, TMB e Datas Históricas</h1>
+    <p>Dominar algumas relações matemáticas simples ajuda a conferir descontos em lojas, dimensionar receitas ou materiais, controlar os gastos mensais com transporte, acompanhar indicadores de saúde e até entender como funciona a contagem de datas ao longo da história. Veja como aplicar os cálculos mais úteis da rotina.</p>
 
     <h2>1. Como Calcular Porcentagem e Variação de Preço</h2>
     <p>Para descobrir quanto representa uma porcentagem sobre um valor, multiplique o valor pelo percentual e divida por 100. Por exemplo, um desconto de <strong>15%</strong> em um produto de <strong>R$ 240,00</strong> equivale a <code>(240 × 15) / 100 = R$ 36,00</code>, resultando em <strong>R$ 204,00</strong>.</p>
     <p>Já para descobrir o <strong>percentual de aumento</strong> entre um preço antigo e um preço novo, use a fórmula: <code>((Valor Novo - Valor Antigo) / Valor Antigo) × 100</code>.</p>
 
-    <h2>2. Regra de Três Simples</h2>
-    <p>A regra de três resolve proporções diretas quando três valores são conhecidos e buscamos o quarto. Por exemplo: se 3 litros de tinta cobrem 24 m², quantos litros são necessários para pintar 40 m²? Basta multiplicar cruzado: <code>(3 × 40) / 24 = 5 litros</code>.</p>
+    <h2>2. Regra de Três Simples (Direta e Inversa)</h2>
+    <p>A regra de três resolve proporções quando três valores são conhecidos e buscamos o quarto. O segredo para não errar é identificar se as grandezas são <strong>diretamente</strong> ou <strong>inversamente</strong> proporcionais:</p>
+
+    <h3>Regra de Três Direta</h3>
+    <p>Acontece quando, ao aumentar uma grandeza, a outra também aumenta na mesma proporção. Exemplo: se <strong>3 litros</strong> de tinta cobrem <strong>24 m²</strong>, quantos litros são necessários para pintar <strong>40 m²</strong>?</p>
+    <div class="formula-box">
+      <strong>Multiplica cruzado:</strong> <code>(3 × 40) ÷ 24 = 5 litros</code>
+    </div>
+
+    <h3>Regra de Três Inversa</h3>
+    <p>Acontece quando, ao aumentar uma grandeza, a outra diminui. É o caso clássico de <strong>velocidade × tempo</strong> ou <strong>número de trabalhadores × prazo</strong>. Exemplo: se <strong>4 pintores</strong> concluem uma obra em <strong>6 dias</strong>, em quantos dias <strong>8 pintores</strong> fariam o mesmo serviço?</p>
+    <div class="formula-box">
+      <strong>Multiplica em linha:</strong> <code>(4 × 6) ÷ 8 = 3 dias</code>
+    </div>
+    <p><em>Dica rápida:</em> antes de montar a conta, pergunte sempre: "Se eu dobrar o primeiro número, o segundo dobra ou cai pela metade?" Se dobrar, é direta; se cair pela metade, é inversa.</p>
 
     <h2>3. Consumo Médio de Combustível (km/l) e Etanol vs. Gasolina</h2>
     <p>Para medir o consumo real do seu veículo, encha o tanque, zere o hodômetro parcial e rode normalmente. No próximo abastecimento completo, divida a <strong>quilometragem rodada</strong> pela <strong>quantidade de litros abastecidos</strong>. Exemplo: <code>420 km ÷ 35 litros = 12 km/l</code>.</p>
     <p>Para decidir entre <strong>etanol e gasolina</strong> na bomba, divida o preço do litro do etanol pelo preço do litro da gasolina. Como regra geral para motores flex, se o resultado for igual ou inferior a <strong>0,70</strong> (ou até 0,73 nos motores flex mais modernos), o etanol tende a ser mais vantajoso financeiramente.</p>
 
+    <h2>4. IMC (Índice de Massa Corporal) e TMB (Taxa Metabólica Basal)</h2>
+    <p>Dois cálculos muito usados no acompanhamento nutricional e de condicionamento físico são o <strong>IMC</strong> (que relaciona peso e altura) e a <strong>TMB</strong> (que estima quantas calorias o corpo gasta em repouso por dia).</p>
+
+    <h3>Como calcular o IMC</h3>
+    <div class="formula-box">
+      <code>IMC = Peso (kg) ÷ (Altura (m) × Altura (m))</code><br />
+      <strong>Exemplo:</strong> para uma pessoa com <strong>78 kg</strong> e <strong>1,75 m</strong> → <code>78 ÷ (1,75 × 1,75) = 78 ÷ 3,0625 ≈ 25,5</code>.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Faixa de IMC (adultos)</th>
+          <th>Classificação (OMS)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Abaixo de 18,5</td><td>Abaixo do peso</td></tr>
+        <tr><td>18,5 a 24,9</td><td>Peso adequado (eutrófico)</td></tr>
+        <tr><td>25,0 a 29,9</td><td>Sobrepeso</td></tr>
+        <tr><td>30,0 a 34,9</td><td>Obesidade grau I</td></tr>
+        <tr><td>35,0 a 39,9</td><td>Obesidade grau II</td></tr>
+        <tr><td>40,0 ou mais</td><td>Obesidade grau III</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Como calcular a TMB (Fórmula de Mifflin-St Jeor)</h3>
+    <p>A equação de Mifflin-St Jeor é uma das mais utilizadas atualmente para estimar o gasto energético em repouso (sem contar exercícios ou atividades do dia):</p>
+    <div class="formula-box">
+      <strong>Homens:</strong> <code>TMB = (10 × peso em kg) + (6,25 × altura em cm) - (5 × idade) + 5</code><br />
+      <strong>Mulheres:</strong> <code>TMB = (10 × peso em kg) + (6,25 × altura em cm) - (5 × idade) - 161</code>
+    </div>
+    <p>Para estimar o <strong>gasto calórico diário total</strong>, multiplica-se a TMB pelo fator de atividade física (ex.: <code>1,2</code> para sedentário, <code>1,375</code> para atividade leve 1 a 3x/semana ou <code>1,55</code> para atividade moderada 3 a 5x/semana).</p>
+    <div class="note-box">
+      <strong>Atenção:</strong> IMC e TMB são indicadores gerais de referência. O IMC não diferencia massa muscular de gordura corporal, e a necessidade calórica real varia conforme composição corporal, metabolismo e objetivos de saúde.
+    </div>
+
+    <h2>5. Cálculo de Datas Históricas e Anos Bissextos</h2>
+    <p>Calcular quantos dias, meses ou anos se passaram entre duas datas parece simples, mas quando envolve séculos antigos existem regras do calendário que precisam ser consideradas:</p>
+    <ul>
+      <li><strong>Regra dos anos bissextos (Calendário Gregoriano):</strong> um ano é bissexto (366 dias, com 29 de fevereiro) quando é divisível por <strong>4</strong>, <em>exceto</em> anos centenários (terminados em 00), que só são bissextos se também forem divisíveis por <strong>400</strong>. Por isso, o ano <code>2000</code> foi bissexto, mas <code>1900</code> e <code>2100</code> não são.</li>
+      <li><strong>A mudança de 1582 (Juliano → Gregoriano):</strong> o antigo calendário Juliano acumulava um pequeno erro de cerca de 11 minutos por ano. Para corrigir isso, em <strong>outubro de 1582</strong> o Papa Gregório XIII determinou que o dia seguinte a <strong>4 de outubro de 1582</strong> fosse <strong>15 de outubro de 1582</strong> — ou seja, <strong>10 dias simplesmente não existiram</strong> em países católicos (como Portugal e Espanha).</li>
+      <li><strong>Datas no Brasil e em outros países:</strong> nem todos os países adotaram o calendário Gregoriano ao mesmo tempo. A Inglaterra (e suas colônias), por exemplo, só fez a troca em <strong>1752</strong>, pulando 11 dias. Por isso, ao comparar documentos históricos muito antigos entre países diferentes, a mesma data pode apresentar diferenças de 10 a 13 dias.</li>
+      <li><strong>Conversão de anos para dias exatos:</strong> na média do calendário Gregoriano atual, um ano equivale a <code>365,2425 dias</code> (e não apenas 365). Em um intervalo de 100 anos, essa diferença representa aproximadamente 24 ou 25 dias extras de anos bissextos.</li>
+    </ul>
+
     <div class="cta-box">
       <strong>Faça todas essas contas em segundos:</strong>
-      <p style="margin:6px 0 10px;">Use nossas calculadoras gratuitas de porcentagem, regra de três, consumo de combustível e conversores.</p>
+      <p style="margin:6px 0 10px;">Use nossas calculadoras gratuitas de porcentagem, regra de três, consumo de combustível, IMC/TMB, datas históricas e conversores.</p>
       <a href="https://calculatudobox.dukeprecisa.com.br" class="btn">Abrir CalculaTudoBox →</a>
     </div>
   </article>
