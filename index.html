@@ -562,6 +562,46 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28), 0 8px 24px rgba(0, 0, 0, 0.4);
     }
+    .search-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 45;
+      padding: 6px;
+    }
+    .search-dropdown.show { display: block; }
+    .search-dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+    .search-dropdown-item:hover,
+    .search-dropdown-item:focus {
+      background: var(--surface-alt);
+      outline: none;
+    }
+    .search-dropdown-item small {
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -654,11 +694,13 @@
         <input
           type="search"
           id="buscaPortal"
-          placeholder="O que você precisa? Ex.: gasolina, juros, remédio, voo, ônibus..."
+          placeholder="O que você precisa? Ex.: regra de 3, tijolo, gasolina, juros, remédio, voo..."
           oninput="filtrarPortal()"
+          onkeydown="atalhoEnterBusca(event)"
           autocomplete="off"
         />
       </div>
+      <div id="buscaDropdown" class="search-dropdown" role="listbox" aria-label="Atalhos diretos"></div>
       <div id="buscaStatus" style="font-size: 0.84rem; color: var(--muted); margin-top: 8px; text-align: center; min-height: 18px;"></div>
     </div>
 
@@ -1037,14 +1079,78 @@
         .toLowerCase()
         .trim();
     }
+    
+    const ATALHOS_DIRETOS = [
+      // CalculaTudoBox — links diretos
+      { titulo: "📐 Calculadora de Regra de 3", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=regra3", keywords: "regra de 3 regra de tres proporcao direta inversa x" },
+      { titulo: "📊 Calculadora de Porcentagem", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/calculadora-porcentagem.html", keywords: "porcentagem desconto aumento variacao percentual" },
+      { titulo: "⛽ Consumo de Combustível (Km/L e Etanol)", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=automotivo", keywords: "combustivel gasolina etanol alcool km l autonomia consumo carro" },
+      { titulo: "❤️ Calculadora de IMC", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/calculadora-imc.html", keywords: "imc peso altura saude massa corporal" },
+      { titulo: "🔥 Taxa Metabólica Basal (TMB)", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=saude", keywords: "tmb taxa metabolica basal calorias gastar emagrecer dieta" },
+      { titulo: "🏛️ Datas Históricas (a.C. e d.C.)", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=datas", keywords: "datas historicas antes de cristo depois de cristo ac dc intervalo dias anos seculos bissexto" },
+      { titulo: "⏱️ Calculadora de Horas & Tempo", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=tempo", keywords: "horas tempo somar subtrair minutos folha ponto decimal" },
+      { titulo: "🧱 Tijolos & Alvenaria", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=construcao&sub=alvenaria", keywords: "alvenaria tijolo tijolos bloco parede cimento assentamento obra" },
+      { titulo: "🟦 Pisos & Revestimentos", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=construcao&sub=piso", keywords: "piso porcelanato ceramica revestimento caixas pecas obra" },
+      { titulo: "🏗️ Concreto, Laje & Vigas", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=construcao&sub=concreto", keywords: "concreto laje trelicada macica vigas pilares cimento areia brita aco" },
+      { titulo: "🎨 Pintura & Tinta", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=construcao&sub=pintura", keywords: "pintura tinta parede latas 18l galoes 3.6l demaos acrilica pva" },
+      { titulo: "⚡ Fios & Disjuntor (Elétrica)", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=eletrica", keywords: "eletrica fio bitola cabo amperes corrente disjuntor watts 127v 220v 12v" },
+      { titulo: "💡 Lumens & Lâmpadas LED", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=iluminacao", keywords: "iluminacao lumens lux lampadas led ambiente quarto cozinha escritorio" },
+      { titulo: "❄️ BTUs (Ar-Condicionado)", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=btus", keywords: "btu btus ar condicionado climatizacao refrigeracao potencia sala quarto" },
+      { titulo: "📐 Plantas de Casas (até 300m²)", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/plantas.html", keywords: "plantas casas projetos arquitetura terreno sobrado terrea 300m2 quartos" },
+      { titulo: "📏 Conversor de Unidades & Medidas", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=unidades", keywords: "unidades medidas pressao bar psi hpa inhg comprimento massa temperatura velocidade volume litros m3 galoes dados" },
+      { titulo: "🔌 Consumo de Energia (kWh)", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/calculadora-consumo.html", keywords: "consumo energia kwh luz eletrodomesticos conta de luz watts geladeira chuveiro" },
+      { titulo: "💱 Conversor de Câmbio (Dólar/Euro)", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/calculadora-cambio.html", keywords: "cambio moeda dolar euro real libra cotacao dinheiro" },
+      { titulo: "🎮 Calculadora de FPS & Gargalo", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/calculadora-fps.html", keywords: "fps jogos hardware placa de video cpu pc gamer bottleneck" },
+      { titulo: "⚡ Calculadora de Fonte (PSU)", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/calculadora-fonte-pc.html", keywords: "fonte watts psu consumo energia pc hardware" },
+      { titulo: "🧮 Calculadora Básica", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/calculadora.html", keywords: "calculadora basica matematica somar subtrair multiplicar dividir" },
+      { titulo: "🕹️ Games Retrô Offline", destino: "CalculaTudoBox", url: "https://calculatudobox.dukeprecisa.com.br/games.html", keywords: "games jogos retro offline serpente snake quebra blocos 2048 campo minado espacial encaixe" },
+
+      // Outros subdomínios do portal
+      { titulo: "📈 Simulador de Juros Compostos", destino: "InvesCalc", url: "https://invescalc.dukeprecisa.com.br", keywords: "juros compostos investimento renda fixa cdb tesouro poupanca selic aporte patrimonio" },
+      { titulo: "💊 Comparar Preço de Remédios", destino: "BuscaFarma", url: "https://buscafarma.dukeprecisa.com.br", keywords: "remedio medicamento farmacia preco generico similar referencia cmed anvisa ean barato" },
+      { titulo: "🚌 Comparar Passagens (Ônibus, Avião, Carro)", destino: "BuscaPassagem", url: "https://buscapassagem.dukeprecisa.com.br/", keywords: "passagem onibus aviao voo viagem rodoviaria aeroporto rota ibge distancia" },
+      { titulo: "📻 Ouvir Rádio Digital Online", destino: "Rádios", url: "https://dukeprecisa.com.br/radios/", keywords: "radio fm web musica ao vivo noticias sertanejo forro pop rock gospel flashback mpb" }
+    ];
+
+    let primeiroAtalhoAtual = null;
 
     function filtrarPortal() {
       const input = document.getElementById("buscaPortal");
       const status = document.getElementById("buscaStatus");
+      const dropdown = document.getElementById("buscaDropdown");
       const termo = normalizarBusca(input ? input.value : "");
       const cards = document.querySelectorAll(".cards-grid .card, .guides-grid .guide-card");
       let encontrados = 0;
 
+      // 1) Atualiza os atalhos diretos no dropdown
+      if (dropdown) {
+        if (!termo) {
+          dropdown.innerHTML = "";
+          dropdown.classList.remove("show");
+          primeiroAtalhoAtual = null;
+        } else {
+          const sugestoes = ATALHOS_DIRETOS.filter(item =>
+            normalizarBusca(item.titulo + " " + item.destino + " " + item.keywords).includes(termo)
+          ).slice(0, 6);
+
+          primeiroAtalhoAtual = sugestoes.length > 0 ? sugestoes[0].url : null;
+
+          if (sugestoes.length > 0) {
+            dropdown.innerHTML = sugestoes.map(item =>
+              `<a class="search-dropdown-item" href="${item.url}">
+                <span>${item.titulo}</span>
+                <small>${item.destino} →</small>
+              </a>`
+            ).join("");
+            dropdown.classList.add("show");
+          } else {
+            dropdown.innerHTML = "";
+            dropdown.classList.remove("show");
+          }
+        }
+      }
+
+      // 2) Continua filtrando os cards abaixo normalmente
       cards.forEach((card) => {
         const textoVisivel = card.innerText || "";
         const palavrasOcultas = card.getAttribute("data-keywords") || "";
@@ -1061,12 +1167,30 @@
       if (!status) return;
       if (!termo) {
         status.textContent = "";
-      } else if (encontrados === 0) {
-        status.textContent = `Nenhum resultado para "${input.value.trim()}". Tente: calculadora, juros, remédio, ônibus ou voo.`;
+      } else if (encontrados === 0 && !primeiroAtalhoAtual) {
+        status.textContent = `Nenhum resultado para "${input.value.trim()}". Tente: regra de 3, tijolo, juros, remédio ou voo.`;
       } else {
-        status.textContent = `${encontrados} ${encontrados === 1 ? "resultado encontrado" : "resultados encontrados"}.`;
+        status.textContent = primeiroAtalhoAtual
+          ? `Pressione Enter para abrir direto ou escolha uma opção acima.`
+          : `${encontrados} ${encontrados === 1 ? "resultado encontrado" : "resultados encontrados"}.`;
       }
     }
+
+    function atalhoEnterBusca(event) {
+      if (event.key === "Enter" && primeiroAtalhoAtual) {
+        event.preventDefault();
+        window.location.href = primeiroAtalhoAtual;
+      }
+    }
+
+    // Fecha o dropdown ao clicar fora da área de busca
+    document.addEventListener("click", (e) => {
+      const wrap = document.querySelector(".search-portal-wrap");
+      const dropdown = document.getElementById("buscaDropdown");
+      if (wrap && dropdown && !wrap.contains(e.target)) {
+        dropdown.classList.remove("show");
+      }
+    });
   </script>
 </body>
 </html>
