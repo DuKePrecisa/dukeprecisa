@@ -1131,7 +1131,7 @@
         } else {
           const sugestoes = ATALHOS_DIRETOS.filter(item =>
             normalizarBusca(item.titulo + " " + item.destino + " " + item.keywords).includes(termo)
-          ).slice(0, 6);
+          ).slice(0, 10);
 
           primeiroAtalhoAtual = sugestoes.length > 0 ? sugestoes[0].url : null;
 
