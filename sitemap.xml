@@ -20,4 +20,10 @@
     <loc>https://buscapassagem.dukeprecisa.com.br/sitemap.xml</loc>
     <lastmod>2026-12-05</lastmod>
   </sitemap>
+    <url>
+    <loc>https://dukeprecisa.com.br/formulas.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </sitemapindex>
