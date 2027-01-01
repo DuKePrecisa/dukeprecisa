@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://dukeprecisa.com.br/formulas.html" />
+  <title>Guia de Fórmulas (Matemática, Física, Elétrica e Financeira) - DuKêPrecisa</title>
+  <meta name="description" content="Consulte rapidamente fórmulas de Matemática, Geometria, Física, Elétrica, Financeira e Agrimensura com explicação simples, exemplos e links diretos para calcular." />
+  <meta name="theme-color" content="#020617" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6508271443030056" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #0f172a;
+      --hover: #1e293b;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --hover: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0284c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: 0.2s; }
+
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav { max-width: 1180px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.25rem; }
+    .logo span { color: var(--blue); }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-nav { background: var(--hover); border: 1px solid var(--border); color: var(--text); padding: 7px 12px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; text-decoration: none; font-weight: 600; }
+    .btn-nav:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 30px 16px 50px; width: 100%; flex-grow: 1; }
+    .hero { text-align: center; margin-bottom: 24px; }
+    .hero h1 { font-size: 1.95rem; font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 0.96rem; max-width: 680px; margin: 0 auto; }
+
+    /* Busca e Filtros */
+    .search-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .search-input-wrap { position: relative; margin-bottom: 14px; }
+    .search-input-wrap input {
+      width: 100%;
+      padding: 13px 16px 13px 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+    .search-input-wrap input:focus { border-color: var(--blue); }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      opacity: 0.75;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip.active, .chip:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .count-info { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+
+    /* Grid de Fórmulas */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .formula-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.15s;
+    }
+    .formula-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--blue);
+    }
+    .cat-tag.geometria { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+    .cat-tag.fisica { background: rgba(34, 211, 238, 0.15); color: var(--cyan); }
+    .cat-tag.eletrica { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+    .cat-tag.financeira { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+    .cat-tag.agrimensura { background: rgba(59, 130, 246, 0.15); color: var(--blue); }
+
+    .formula-card h2 { font-size: 1.08rem; font-weight: 700; }
+    .formula-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--cyan);
+      overflow-x: auto;
+    }
+    .formula-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
+    .formula-example {
+      font-size: 0.82rem;
+      background: var(--hover);
+      padding: 8px 11px;
+      border-radius: 8px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .card-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: 0.15s;
+    }
+    .card-link:hover { background: var(--blue); color: #fff; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    footer { background: var(--card); border-top: 1px solid var(--border); padding: 20px 0; text-align: center; color: var(--muted); font-size: 0.84rem; }
+    footer a { color: var(--muted); text-decoration: none; margin: 0 10px; }
+    footer a:hover { color: var(--blue); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">DuKê<span>Precisa</span></a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-nav">← Início</a>
+        <button type="button" class="btn-nav" onclick="document.body.classList.toggle('light')">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>📐 Guia Rápido de Fórmulas</h1>
+      <p>Matemática, Geometria, Física, Elétrica, Financeira e Agrimensura em um só lugar — com explicação direta, exemplo prático e link para calcular.</p>
+    </section>
+
+    <section class="search-panel">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="buscaFormula" placeholder="Buscar fórmula (ex.: Bhaskara, porcentagem, Lei de Ohm, juros, área do círculo...)" oninput="renderizarFormulas()" />
+      </div>
+      <div class="filters" id="filtrosCat">
+        <button type="button" class="chip active" onclick="selecionarCat('todas', this)">Todas</button>
+        <button type="button" class="chip" onclick="selecionarCat('matematica', this)">Matemática</button>
+        <button type="button" class="chip" onclick="selecionarCat('geometria', this)">Geometria</button>
+        <button type="button" class="chip" onclick="selecionarCat('fisica', this)">Física</button>
+        <button type="button" class="chip" onclick="selecionarCat('eletrica', this)">Elétrica</button>
+        <button type="button" class="chip" onclick="selecionarCat('financeira', this)">Financeira</button>
+        <button type="button" class="chip" onclick="selecionarCat('agrimensura', this)">Agrimensura</button>
+      </div>
+      <div class="count-info" id="contagemFormulas"></div>
+    </section>
+
+    <section class="grid" id="gridFormulas"></section>
+  </main>
+
+  <footer>
+    <p>© 2026 DuKêPrecisa — Portal de Ferramentas e Utilidades.</p>
+    <div style="margin-top: 8px;">
+      <a href="index.html">Início</a>
+      <a href="https://calculatudobox.dukeprecisa.com.br/" target="_blank" rel="noopener">CalculaTudoBox</a>
+    </div>
+  </footer>
+
+  <script>
+    const FORMULAS = [
+      // MATEMÁTICA
+      {
+        cat: "matematica", catLabel: "Matemática",
+        titulo: "Porcentagem",
+        formula: "Valor = (P ÷ 100) × Total",
+        desc: "Calcula uma parte proporcional em 100. P é a taxa (%) e Total é o valor base.",
+        exemplo: "Ex.: 15% de 200 = (15 ÷ 100) × 200 = 30.",
+        keywords: "porcentagem desconto aumento taxa %",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora-porcentagem.html",
+        linkLabel: "Calcular Porcentagem →"
+      },
+      {
+        cat: "matematica", catLabel: "Matemática",
+        titulo: "Regra de 3 Simples",
+        formula: "a / b = c / x  ⇒  x = (b × c) ÷ a",
+        desc: "Encontra um quarto valor desconhecido quando duas grandezas são diretamente proporcionais.",
+        exemplo: "Ex.: Se 2 kg custam R$ 10, 5 kg custam (10 × 5) ÷ 2 = R$ 25.",
+        keywords: "regra de tres proporcao x",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora.html",
+        linkLabel: "Abrir Calculadora Científica →"
+      },
+      {
+        cat: "matematica", catLabel: "Matemática",
+        titulo: "Fórmula de Bhaskara",
+        formula: "x = (-b ± √Δ) ÷ (2a)  |  Δ = b² - 4ac",
+        desc: "Resolve equações do 2º grau do tipo ax² + bx + c = 0. Δ indica quantas raízes reais existem.",
+        exemplo: "Ex.: x² - 5x + 6 = 0 ⇒ Δ = 25 - 24 = 1 ⇒ x' = 3 e x'' = 2.",
+        keywords: "bhaskara delta equacao segundo grau raizes",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora.html",
+        linkLabel: "Calcular na Científica →"
+      },
+      {
+        cat: "matematica", catLabel: "Matemática",
+        titulo: "Teorema de Pitágoras",
+        formula: "a² = b² + c²",
+        desc: "Em triângulos retângulos, o quadrado da hipotenusa (a) é igual à soma dos quadrados dos catetos (b e c).",
+        exemplo: "Ex.: Catetos 3 e 4 ⇒ a = √(9 + 16) = 5.",
+        keywords: "pitagoras hipotenusa cateto triangulo retangulo",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora.html",
+        linkLabel: "Calcular Raiz / Potência →"
+      },
+      {
+        cat: "matematica", catLabel: "Matemática",
+        titulo: "Média Aritmética Simples",
+        formula: "M = (x₁ + x₂ + ... + xₙ) ÷ n",
+        desc: "Soma todos os valores e divide pela quantidade total de elementos (n).",
+        exemplo: "Ex.: Média de 6, 8 e 10 = (6 + 8 + 10) ÷ 3 = 8.",
+        keywords: "media aritmetica notas soma",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora.html",
+        linkLabel: "Abrir Calculadora →"
+      },
+      {
+        cat: "matematica", catLabel: "Matemática",
+        titulo: "IMC (Índice de Massa Corporal)",
+        formula: "IMC = Peso ÷ (Altura × Altura)",
+        desc: "Avalia a relação entre peso (kg) e altura (m) para classificar faixas de peso corporal.",
+        exemplo: "Ex.: 78 kg e 1,75 m ⇒ 78 ÷ 3,0625 ≈ 25,47.",
+        keywords: "imc peso altura saude massa corporal",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora-imc.html",
+        linkLabel: "Calcular IMC →"
+      },
+
+      // GEOMETRIA
+      {
+        cat: "geometria", catLabel: "Geometria",
+        titulo: "Área do Retângulo / Quadrado",
+        formula: "A = Base × Altura",
+        desc: "Multiplica o comprimento pela largura. Muito usada para pisos, paredes e terrenos retangulares.",
+        exemplo: "Ex.: 4 m × 5 m = 20 m².",
+        keywords: "area retangulo quadrado metro quadrado m2",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora-agrimensura.html",
+        linkLabel: "Abrir Agrimensura →"
+      },
+      {
+        cat: "geometria", catLabel: "Geometria",
+        titulo: "Área do Triângulo",
+        formula: "A = (Base × Altura) ÷ 2",
+        desc: "Metade da área do retângulo com a mesma base e altura perpendicular.",
+        exemplo: "Ex.: Base 10 m e altura 6 m ⇒ (10 × 6) ÷ 2 = 30 m².",
+        keywords: "area triangulo base altura"
+      },
+      {
+        cat: "geometria", catLabel: "Geometria",
+        titulo: "Área do Trapézio",
+        formula: "A = ((B + b) × h) ÷ 2",
+        desc: "B é a base maior, b é a base menor e h é a altura entre elas.",
+        exemplo: "Ex.: B = 12 m, b = 8 m, h = 5 m ⇒ ((12 + 8) × 5) ÷ 2 = 50 m².",
+        keywords: "area trapezio base maior menor altura"
+      },
+      {
+        cat: "geometria", catLabel: "Geometria",
+        titulo: "Área e Perímetro do Círculo",
+        formula: "A = π × r²  |  C = 2 × π × r",
+        desc: "r é o raio (metade do diâmetro) e π ≈ 3,14159.",
+        exemplo: "Ex.: r = 2 m ⇒ Área = 3,1416 × 4 ≈ 12,57 m².",
+        keywords: "area circulo raio diametro pi circunferencia",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora.html",
+        linkLabel: "Calcular com π →"
+      },
+      {
+        cat: "geometria", catLabel: "Geometria",
+        titulo: "Volume do Cilindro (Caixa d'água / Tubo)",
+        formula: "V = π × r² × h",
+        desc: "Calcula o volume interno em m³ (1 m³ = 1.000 litros). r é o raio e h é a altura.",
+        exemplo: "Ex.: r = 0,5 m e h = 2 m ⇒ V ≈ 1,57 m³ (1.570 L).",
+        keywords: "volume cilindro caixa dagua litros tubo"
+      },
+
+      // FÍSICA
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Velocidade Média",
+        formula: "Vm = Δs ÷ Δt",
+        desc: "Divide a distância percorrida (Δs) pelo tempo gasto (Δt). Para converter m/s ↔ km/h, use fator 3,6.",
+        exemplo: "Ex.: 180 km em 2 h ⇒ 90 km/h.",
+        keywords: "velocidade media distancia tempo km/h m/s",
+        link: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html",
+        linkLabel: "Converter Unidades →"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Segunda Lei de Newton (Força)",
+        formula: "F = m × a",
+        desc: "A força resultante (N) é igual à massa (kg) multiplicada pela aceleração (m/s²).",
+        exemplo: "Ex.: Massa de 10 kg acelerada a 2 m/s² ⇒ F = 20 N.",
+        keywords: "newton forca massa aceleracao dinamica"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Densidade",
+        formula: "d = m ÷ V",
+        desc: "Relação entre massa (m) e volume (V) de um material.",
+        exemplo: "Ex.: 1.000 kg de água em 1 m³ ⇒ d = 1.000 kg/m³.",
+        keywords: "densidade massa volume"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Consumo de Combustível",
+        formula: "Consumo = Km percorridos ÷ Litros",
+        desc: "Mede a eficiência média do veículo em km/L.",
+        exemplo: "Ex.: 420 km com 35 L ⇒ 12 km/L.",
+        keywords: "consumo combustivel gasolina etanol km/l carro",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora-consumo.html",
+        linkLabel: "Calcular Consumo →"
+      },
+
+      // ELÉTRICA
+      {
+        cat: "eletrica", catLabel: "Elétrica",
+        titulo: "Lei de Ohm",
+        formula: "V = R × I",
+        desc: "Relaciona Tensão (V, volts), Resistência (R, ohms) e Corrente elétrica (I, ampères).",
+        exemplo: "Ex.: Resistor de 100 Ω com 0,1 A ⇒ V = 10 V.",
+        keywords: "ohm tensao corrente resistencia volts amperes"
+      },
+      {
+        cat: "eletrica", catLabel: "Elétrica",
+        titulo: "Potência Elétrica",
+        formula: "P = V × I  |  P = R × I²",
+        desc: "Calcula a potência em Watts (W) consumida ou fornecida por um circuito ou aparelho.",
+        exemplo: "Ex.: Aparelho 220 V puxando 5 A ⇒ P = 1.100 W.",
+        keywords: "potencia eletrica watts corrente tensao fonte pc",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora-fonte-pc.html",
+        linkLabel: "Calcular Fonte de PC →"
+      },
+      {
+        cat: "eletrica", catLabel: "Elétrica",
+        titulo: "Consumo de Energia (kWh)",
+        formula: "E = (P ÷ 1000) × Tempo (h)",
+        desc: "Converte potência em Watts para quilowatt-hora (kWh) para estimar o custo na conta de luz.",
+        exemplo: "Ex.: Chuveiro 5.500 W por 1 h ⇒ 5,5 kWh.",
+        keywords: "energia kwh conta de luz consumo eletrico"
+      },
+
+      // FINANCEIRA
+      {
+        cat: "financeira", catLabel: "Financeira",
+        titulo: "Juros Simples",
+        formula: "J = C × i × t  |  M = C + J",
+        desc: "Os juros (J) incidem sempre sobre o capital inicial (C), pela taxa (i em decimal) e tempo (t).",
+        exemplo: "Ex.: R$ 1.000 a 2% ao mês por 5 meses ⇒ J = R$ 100 (M = R$ 1.100).",
+        keywords: "juros simples montante capital taxa tempo"
+      },
+      {
+        cat: "financeira", catLabel: "Financeira",
+        titulo: "Juros Compostos",
+        formula: "M = C × (1 + i)ᵗ",
+        desc: "Juros sobre juros: a taxa (i) incide sobre o valor acumulado do período anterior.",
+        exemplo: "Ex.: R$ 1.000 a 1% a.m. por 12 meses ⇒ M ≈ R$ 1.126,83.",
+        keywords: "juros compostos investimento rendimento montante",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora.html",
+        linkLabel: "Calcular Potência →"
+      },
+      {
+        cat: "financeira", catLabel: "Financeira",
+        titulo: "Margem de Lucro Bruta",
+        formula: "Margem (%) = ((Venda - Custo) ÷ Venda) × 100",
+        desc: "Mostra quanto do preço de venda sobra como lucro antes de despesas fixas.",
+        exemplo: "Ex.: Custo R$ 60, venda R$ 100 ⇒ Margem = 40%.",
+        keywords: "margem lucro venda custo markup porcentagem",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora-porcentagem.html",
+        linkLabel: "Calcular Porcentagem →"
+      },
+
+      // AGRIMENSURA
+      {
+        cat: "agrimensura", catLabel: "Agrimensura",
+        titulo: "Declividade / Rampa (%)",
+        formula: "i (%) = (Desnível ÷ Distância horizontal) × 100",
+        desc: "Determina a inclinação de terrenos, ruas, telhados ou rampas de acessibilidade.",
+        exemplo: "Ex.: Desnível de 1,5 m em 12 m ⇒ 12,5%.",
+        keywords: "declividade inclinacao rampa desnivel terreno topografia",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora-agrimensura.html",
+        linkLabel: "Abrir Agrimensura →"
+      },
+      {
+        cat: "agrimensura", catLabel: "Agrimensura",
+        titulo: "Fórmula de Heron (Área Irregular)",
+        formula: "A = √[p(p-a)(p-b)(p-c)]  |  p = (a+b+c) ÷ 2",
+        desc: "Calcula a área exata de um triângulo conhecendo apenas os 3 lados — base para medir terrenos de 4 lados com diagonal.",
+        exemplo: "Ex.: Lados 3, 4 e 5 ⇒ p = 6 ⇒ A = √(6×3×2×1) = 6 m².",
+        keywords: "heron area irregular terreno triangulacao diagonal agrimensura",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora-agrimensura.html",
+        linkLabel: "Calcular Área Irregular →"
+      },
+      {
+        cat: "agrimensura", catLabel: "Agrimensura",
+        titulo: "Distância entre 2 Coordenadas",
+        formula: "d = √[(E₂ - E₁)² + (N₂ - N₁)²]",
+        desc: "Encontra a distância horizontal reta entre dois pontos topográficos (Este/X e Norte/Y).",
+        exemplo: "Ex.: ΔE = 80 m e ΔN = 60 m ⇒ d = 100 m.",
+        keywords: "distancia coordenadas azimute rumo topografia agrimensura",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora-agrimensura.html",
+        linkLabel: "Calcular Azimute & Distância →"
+      }
+    ];
+
+    let catAtiva = 'todas';
+
+    function normalizar(txt) {
+      return String(txt || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function selecionarCat(cat, btn) {
+      catAtiva = cat;
+      document.querySelectorAll('#filtrosCat .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderizarFormulas();
+    }
+
+    function renderizarFormulas() {
+      const termo = normalizar(document.getElementById('buscaFormula').value.trim());
+      const grid = document.getElementById('gridFormulas');
+      const countEl = document.getElementById('contagemFormulas');
+
+      const filtradas = FORMULAS.filter(f => {
+        const matchCat = catAtiva === 'todas' || f.cat === catAtiva;
+        if (!matchCat) return false;
+        if (!termo) return true;
+        const texto = normalizar(f.titulo + ' ' + f.catLabel + ' ' + f.formula + ' ' + f.desc + ' ' + f.keywords);
+        return texto.includes(termo);
+      });
+
+      countEl.textContent = `${filtradas.length} fórmula${filtradas.length === 1 ? '' : 's'} encontrada${filtradas.length === 1 ? '' : 's'}`;
+
+      if (!filtradas.length) {
+        grid.innerHTML = '<div class="empty-state">Nenhuma fórmula encontrada para essa busca. Tente outro termo (ex.: <strong>Ohm</strong>, <strong>área</strong>, <strong>juros</strong>).</div>';
+        return;
+      }
+
+      grid.innerHTML = filtradas.map(f => `
+        <article class="formula-card">
+          <div class="card-top">
+            <span class="cat-tag ${f.cat}">${f.catLabel}</span>
+          </div>
+          <h2>${f.titulo}</h2>
+          <div class="formula-box">${f.formula}</div>
+          <p class="formula-desc">${f.desc}</p>
+          <div class="formula-example">${f.exemplo}</div>
+          ${f.link ? `<a href="${f.link}" target="_blank" rel="noopener" class="card-link">${f.linkLabel}</a>` : ''}
+        </article>
+      `).join('');
+    }
+
+    renderizarFormulas();
+  </script>
+</body>
+</html>
