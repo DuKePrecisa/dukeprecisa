@@ -244,9 +244,9 @@
         formula: "a / b = c / x  ⇒  x = (b × c) ÷ a",
         desc: "Encontra um quarto valor desconhecido quando duas grandezas são diretamente proporcionais.",
         exemplo: "Ex.: Se 2 kg custam R$ 10, 5 kg custam (10 × 5) ÷ 2 = R$ 25.",
-        keywords: "regra de tres proporcao x",
-        link: "https://calculatudobox.dukeprecisa.com.br/calculadora.html",
-        linkLabel: "Abrir Calculadora Científica →"
+        keywords: "regra de tres regra de 3 proporcao direta inversa x",
+        link: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=regra3",
+        linkLabel: "Calcular Regra de 3 →"
       },
       {
         cat: "matematica", catLabel: "Matemática",
@@ -417,8 +417,8 @@
         desc: "Juros sobre juros: a taxa (i) incide sobre o valor acumulado do período anterior.",
         exemplo: "Ex.: R$ 1.000 a 1% a.m. por 12 meses ⇒ M ≈ R$ 1.126,83.",
         keywords: "juros compostos investimento rendimento montante",
-        link: "https://calculatudobox.dukeprecisa.com.br/calculadora.html",
-        linkLabel: "Calcular Potência →"
+        link: "https://invescalc.dukeprecisa.com.br",
+        linkLabel: "Calcular Juros e Financiamento →"
       },
       {
         cat: "financeira", catLabel: "Financeira",
@@ -461,7 +461,149 @@
         keywords: "distancia coordenadas azimute rumo topografia agrimensura",
         link: "https://calculatudobox.dukeprecisa.com.br/calculadora-agrimensura.html",
         linkLabel: "Calcular Azimute & Distância →"
-      }
+      },
+      
+      // FÍSICA — MOVIMENTO UNIFORMEMENTE VARIADO (MUV) & GRAVIDADE
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Aceleração Média",
+        formula: "a = Δv ÷ Δt",
+        desc: "Mede o quanto a velocidade muda (Δv) a cada intervalo de tempo (Δt). Unidade: m/s².",
+        exemplo: "Ex.: De 0 a 20 m/s em 4 s ⇒ a = 5 m/s².",
+        keywords: "aceleracao media velocidade tempo muv cinematica"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Função Horária da Velocidade (MUV)",
+        formula: "v = v₀ + a × t",
+        desc: "Calcula a velocidade final (v) a partir da velocidade inicial (v₀), aceleração (a) e tempo (t).",
+        exemplo: "Ex.: v₀ = 2 m/s, a = 3 m/s², t = 4 s ⇒ v = 14 m/s.",
+        keywords: "muv velocidade inicial aceleracao tempo v = v0 + at voate"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Função Horária da Posição (Sorvetão)",
+        formula: "s = s₀ + v₀×t + (a × t²) ÷ 2",
+        desc: "Encontra a posição (s) de um corpo em movimento uniformemente variado após um tempo (t).",
+        exemplo: "Ex.: s₀ = 0, v₀ = 0, a = 2 m/s², t = 5 s ⇒ s = 25 m.",
+        keywords: "sorvetao posicao espaco muv aceleracao tempo"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Equação de Torricelli",
+        formula: "v² = v₀² + 2 × a × Δs",
+        desc: "Relaciona velocidade, aceleração e deslocamento (Δs) sem precisar do tempo (t).",
+        exemplo: "Ex.: v₀ = 0, a = 2 m/s², Δs = 9 m ⇒ v² = 36 ⇒ v = 6 m/s.",
+        keywords: "torricelli muv sem tempo velocidade aceleracao deslocamento",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora.html",
+        linkLabel: "Calcular na Científica →"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Força Peso e Gravidade",
+        formula: "P = m × g",
+        desc: "Calcula o peso (N) de um corpo de massa m (kg) sob a gravidade local (na Terra, g ≈ 9,8 m/s²).",
+        exemplo: "Ex.: Massa 10 kg ⇒ P = 10 × 9,8 = 98 N.",
+        keywords: "peso gravidade massa g 9.8 10 newton"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Trabalho e Energia Cinética",
+        formula: "τ = F × d  |  Ec = (m × v²) ÷ 2",
+        desc: "Trabalho (τ) mede energia transferida por força. Ec é a energia do movimento (em Joules).",
+        exemplo: "Ex.: 2 kg a 4 m/s ⇒ Ec = (2 × 16) ÷ 2 = 16 J.",
+        keywords: "trabalho energia cinetica joules forca deslocamento"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Energia Potencial Gravitacional",
+        formula: "Ep = m × g × h",
+        desc: "Energia armazenada devido à altura (h) em relação ao solo, em Joules (J).",
+        exemplo: "Ex.: 5 kg a 2 m de altura (g = 10) ⇒ Ep = 100 J.",
+        keywords: "energia potencial gravitacional altura gravidade joules"
+      },
+
+      // FÍSICA — TERMOLOGIA
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Calor Sensível (Que Macete)",
+        formula: "Q = m × c × ΔT",
+        desc: "Calcula a quantidade de calor (Q) para variar a temperatura (ΔT) sem mudar o estado físico.",
+        exemplo: "Ex.: 100 g de água (c = 1) aquecidos em 20 °C ⇒ Q = 2.000 cal.",
+        keywords: "termologia calor sensivel que macete massa calor especifico temperatura"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Calor Latente (Que Moleza)",
+        formula: "Q = m × L",
+        desc: "Calor necessário para mudar o estado físico (fusão, vaporização) mantendo a temperatura constante.",
+        exemplo: "Ex.: Derreter 10 g de gelo (L = 80 cal/g) ⇒ Q = 800 cal.",
+        keywords: "termologia calor latente fusao vaporizacao mudanca de estado"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Conversão de Temperatura (°C, °F, K)",
+        formula: "°C / 5 = (°F - 32) / 9 = (K - 273) / 5",
+        desc: "Converte temperaturas entre as escalas Celsius, Fahrenheit e Kelvin.",
+        exemplo: "Ex.: 25 °C = 298 K = 77 °F.",
+        keywords: "temperatura celsius fahrenheit kelvin termologia conversao",
+        link: "https://calculatudobox.dukeprecisa.com.br/conversor-unidades.html?tab=unidades",
+        linkLabel: "Converter Temperatura →"
+      },
+
+      // FÍSICA — ONDAS, SOM & ÓPTICA (LUZ)
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Equação Fundamental da Onda (Som e Luz)",
+        formula: "v = λ × f",
+        desc: "Relaciona velocidade da onda (v), comprimento de onda (λ) e frequência (f, em Hz).",
+        exemplo: "Ex.: Som no ar (v ≈ 340 m/s) a 170 Hz ⇒ λ = 2 m.",
+        keywords: "onda som luz frequencia comprimento lambda acustica hertz"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Índice de Refração da Luz",
+        formula: "n = c ÷ v",
+        desc: "Compara a velocidade da luz no vácuo (c ≈ 3×10⁸ m/s) com a velocidade (v) em outro meio (água, vidro).",
+        exemplo: "Ex.: Luz a 2×10⁸ m/s no vidro ⇒ n = 1,5.",
+        keywords: "luz optica refracao velocidade da luz vacuo vidro agua"
+      },
+      {
+        cat: "fisica", catLabel: "Física",
+        titulo: "Equação de Gauss (Lentes e Espelhos)",
+        formula: "1 / f = 1 / p + 1 / p'",
+        desc: "Relaciona distância focal (f), distância do objeto (p) e distância da imagem (p').",
+        exemplo: "Ex.: f = 10 cm e p = 20 cm ⇒ 1/p' = 1/10 - 1/20 ⇒ p' = 20 cm.",
+        keywords: "optica luz gauss lente espelho foco imagem objeto"
+      },
+
+      // MATEMÁTICA — ENSINO MÉDIO
+      {
+        cat: "matematica", catLabel: "Matemática",
+        titulo: "Trigonometria no Triângulo Retângulo",
+        formula: "sen = CO/H  |  cos = CA/H  |  tan = CO/CA",
+        desc: "CO = cateto oposto, CA = cateto adjacente e H = hipotenusa (lembrete: SOH-CAH-TOA).",
+        exemplo: "Ex.: CO = 3, CA = 4, H = 5 ⇒ sen = 0,6 | cos = 0,8 | tan = 0,75.",
+        keywords: "trigonometria seno cosseno tangente cateto hipotenusa sohcahtoa",
+        link: "https://calculatudobox.dukeprecisa.com.br/calculadora.html",
+        linkLabel: "Calcular sin/cos/tan →"
+      },
+      {
+        cat: "matematica", catLabel: "Matemática",
+        titulo: "Progressão Aritmética (PA)",
+        formula: "aₙ = a₁ + (n - 1) × r",
+        desc: "Encontra qualquer termo (aₙ) de uma sequência que cresce somando sempre a mesma razão (r).",
+        exemplo: "Ex.: PA (2, 5, 8...): a₁ = 2, r = 3 ⇒ 10º termo = 2 + 9×3 = 29.",
+        keywords: "pa progressao aritmetica termo geral razao sequencia"
+      },
+      {
+        cat: "matematica", catLabel: "Matemática",
+        titulo: "Probabilidade Simples",
+        formula: "P = Casos favoráveis ÷ Casos possíveis",
+        desc: "Calcula a chance de um evento ocorrer (entre 0 e 1, ou em % multiplicando por 100).",
+        exemplo: "Ex.: Sair número par em um dado = 3 ÷ 6 = 0,5 (50%).",
+        keywords: "probabilidade chance estatistica dado porcentagem"
+      },
     ];
 
     let catAtiva = 'todas';
